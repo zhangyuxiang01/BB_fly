@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#020814">
+<title>BIOFLY // X1 仿生蝴蝶飞控</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-skin="0">
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="scanline" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 64 48" aria-hidden="true">
+      <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7df9ff"/><stop offset=".5" stop-color="#168cff"/><stop offset="1" stop-color="#0a2d9c"/></linearGradient></defs>
+      <path d="M32 24C24 6 7 2 4 12c-3 9 12 15 28 12zm0 0c8-18 25-22 28-12 3 9-12 15-28 12zm0 0C25 30 12 38 9 32c-3-6 10-9 23-8zm0 0c7 6 20 14 23 8 3-6-10-9-23-8z" fill="url(#bg1)"/>
+      <circle cx="32" cy="24" r="3.2" fill="#e8feff"/>
+    </svg>
+    <div>
+      <div class="brand-name">BIO<span>FLY</span> <em>// X1</em></div>
+      <div class="brand-sub">CYBER-BIONIC BUTTERFLY · FLIGHT CONTROL · ESP32-S3</div>
+    </div>
+  </div>
+  <div class="status-strip">
+    <div class="pill" id="pill-link"><i class="dot"></i><span class="k">LINK</span><b id="v-link">CONNECTING</b></div>
+    <div class="pill" id="pill-src"><i class="dot"></i><span class="k">SOURCE</span><b id="v-src">—</b></div>
+    <div class="pill" id="pill-mode"><i class="dot"></i><span class="k">MODE</span><b id="v-mode">DISARMED</b></div>
+    <div class="pill"><i class="dot"></i><span class="k">UP</span><b id="v-up">00:00</b></div>
+  </div>
+</header>
+
+<main class="grid">
+
+  <!-- ================= LEFT : PILOT ================= -->
+  <section class="panel pilot">
+    <div class="panel-head"><span class="idx">01</span><h2>飞手操控</h2><span class="tag">PILOT INPUT</span></div>
+
+    <div class="stick-wrap">
+      <div class="stick-label left">THR <b id="v-thr">0%</b></div>
+      <div class="stick-label right">ROLL <b id="v-roll">0.00</b></div>
+      <div class="stick" id="stick" role="slider" aria-label="油门与横滚虚拟摇杆">
+        <div class="stick-ring r1"></div><div class="stick-ring r2"></div>
+        <div class="stick-cross"></div>
+        <div class="stick-knob" id="knob"></div>
+      </div>
+      <div class="stick-hint">拖动 · 上下 = 油门 / 扑翼频率　左右 = 横滚 / 差动</div>
+    </div>
+
+    <div class="slider-row">
+      <label>俯仰 PITCH<span id="v-pitch">0.00</span></label>
+      <input type="range" id="rng-pitch" min="-1" max="1" step="0.01" value="0">
+    </div>
+    <div class="slider-row">
+      <label>偏航 YAW<span id="v-yaw">0.00</span></label>
+      <input type="range" id="rng-yaw" min="-1" max="1" step="0.01" value="0">
+    </div>
+    <div class="slider-row">
+      <label>振幅微调 AMP TRIM<span id="v-trim">0.00</span></label>
+      <input type="range" id="rng-trim" min="-1" max="1" step="0.01" value="0">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-arm" id="btn-arm"><span>ARM</span><small>解锁 · 上电</small></button>
+      <button class="btn btn-disarm" id="btn-disarm"><span>DISARM</span><small>锁定 · 断电</small></button>
+    </div>
+    <button class="btn btn-kill" id="btn-kill"><span>KILL SWITCH</span><small>紧急停机 · 立即切断舵机电源</small></button>
+  </section>
+
+  <!-- ================= CENTER : STAGE ================= -->
+  <section class="stage">
+    <div class="stage-hud">
+      <div class="hud-corner tl"></div><div class="hud-corner tr"></div><div class="hud-corner bl"></div><div class="hud-corner br"></div>
+      <div class="reticle"></div>
+      <div class="stage-title"><b>CYBER BIONIC UNIT</b><span>实时姿态 · 电子仿生蝴蝶</span></div>
+
+      <svg class="butterfly" id="butterfly" viewBox="0 0 620 480" aria-label="电子仿生蝴蝶实时姿态">
+        <defs>
+          <!-- ============ GRADIENTS / PATTERNS ============ -->
+          <linearGradient id="armor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aeb9c9"/><stop offset=".28" stop-color="#46515f"/><stop offset=".62" stop-color="#1b222c"/><stop offset="1" stop-color="#070b11"/></linearGradient>
+          <linearGradient id="armorDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4654"/><stop offset=".45" stop-color="#1a212b"/><stop offset="1" stop-color="#05090f"/></linearGradient>
+          <linearGradient id="armorLight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".3" stop-color="#8fa4b8"/><stop offset=".7" stop-color="#303b48"/><stop offset="1" stop-color="#0a1018"/></linearGradient>
+          <linearGradient id="wingGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#103d77" stop-opacity=".92"/><stop offset=".5" stop-color="#071b3c" stop-opacity=".94"/><stop offset="1" stop-color="#020816" stop-opacity=".97"/></linearGradient>
+          <linearGradient id="wingCarbon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19212b"/><stop offset=".5" stop-color="#0a0f16"/><stop offset="1" stop-color="#020407"/></linearGradient>
+          <linearGradient id="cyanEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8feff"/><stop offset=".35" stop-color="#36e9ff"/><stop offset=".75" stop-color="#0b7dff"/><stop offset="1" stop-color="#1438c8"/></linearGradient>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8da0b5"/><stop offset=".3" stop-color="#334050"/><stop offset=".65" stop-color="#141b25"/><stop offset="1" stop-color="#04070c"/></linearGradient>
+          <linearGradient id="abdGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0a1018"/><stop offset=".35" stop-color="#55657a"/><stop offset=".5" stop-color="#d7e6f5"/><stop offset=".65" stop-color="#55657a"/><stop offset="1" stop-color="#070b11"/></linearGradient>
+          <radialGradient id="eyeGlow"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="var(--eye,#37edff)"/><stop offset=".65" stop-color="var(--eye,#0a9dff)" stop-opacity=".75"/><stop offset="1" stop-color="var(--eye,#0a4dff)" stop-opacity="0"/></radialGradient>
+
+          <pattern id="carbonWeave" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#080c12"/><path d="M0 0L8 8M8 0L0 8" stroke="#1b2431" stroke-width="1.2"/><path d="M0 4H8M4 0V8" stroke="#03060a" stroke-width="1"/></pattern>
+          <pattern id="hexMesh" width="16" height="13.86" patternUnits="userSpaceOnUse"><path d="M4 0L12 0L16 6.93L12 13.86L4 13.86L0 6.93Z" fill="none" stroke="#4ad7ff" stroke-width=".7" opacity=".38"/><path d="M16 6.93L24 6.93M8 13.86L8 20.8" stroke="#1d7fc4" stroke-width=".5" opacity=".3"/></pattern>
+          <pattern id="hexMeshDark" width="16" height="13.86" patternUnits="userSpaceOnUse"><path d="M4 0L12 0L16 6.93L12 13.86L4 13.86L0 6.93Z" fill="none" stroke="#44515f" stroke-width=".9" opacity=".55"/></pattern>
+          <pattern id="bluePrint" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#5cecff" stroke-width=".45" opacity=".22"/><circle cx="0" cy="0" r="1" fill="#7df9ff" opacity=".4"/></pattern>
+          <pattern id="scanPat" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 1H6" stroke="#8af7ff" stroke-width=".55" opacity=".25"/></pattern>
+
+          <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="glowSoft" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <filter id="bodyShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".75"/></filter>
+
+          <clipPath id="clipFore"><path d="M292 228C250 176 196 104 128 62C96 42 60 36 44 56C30 74 44 104 60 126C44 146 38 176 58 198C86 228 146 248 206 256C246 260 276 250 292 240Z"/></clipPath>
+          <clipPath id="clipHind"><path d="M296 244C258 266 214 292 176 330C138 368 110 410 122 438C136 466 186 456 224 430C260 406 288 368 302 320C306 292 302 266 296 244Z"/></clipPath>
+
+          <!-- ============ SKIN A : 蓝图电路装甲翼 (ref pic/1) ============ -->
+          <g id="cyberWing">
+            <!-- hind wing -->
+            <path d="M296 244C258 266 214 292 176 330C138 368 110 410 122 438C136 466 186 456 224 430C260 406 288 368 302 320C306 292 302 266 296 244Z" fill="url(#wingGlass)" stroke="url(#cyanEdge)" stroke-width="3.2"/>
+            <g clip-path="url(#clipHind)">
+              <rect x="100" y="240" width="215" height="235" fill="url(#bluePrint)"/>
+              <rect x="100" y="240" width="215" height="235" fill="url(#hexMesh)" opacity=".75"/>
+              <path d="M290 258L250 298L212 344L182 398L156 442" fill="none" stroke="#1f7dff" stroke-width="6" opacity=".35"/>
+              <path d="M290 258L250 298L212 344L182 398L156 442" fill="none" stroke="#58eeff" stroke-width="1.9" filter="url(#glow)"/>
+              <path d="M250 298L216 310L178 352L146 392L134 428" fill="none" stroke="#36d7ff" stroke-width="1.7" filter="url(#glowSoft)"/>
+              <path d="M212 344L244 366L276 356M182 398L210 414L232 408M178 352L166 344" fill="none" stroke="#39c6ff" stroke-width="1.4"/>
+              <circle cx="230" cy="372" r="23" fill="#04152e" fill-opacity=".72" stroke="#49dcff" stroke-width="2.2" filter="url(#glowSoft)"/>
+              <circle cx="230" cy="372" r="14" fill="none" stroke="#a8f7ff" stroke-width="1.3"/><circle cx="230" cy="372" r="6" fill="#6ff4ff" filter="url(#glow)"/>
+              <circle cx="156" cy="416" r="12" fill="#04152e" fill-opacity=".7" stroke="#36d7ff" stroke-width="1.8"/><circle cx="156" cy="416" r="4.5" fill="#8efaff"/>
+              <path d="M132 438L146 422M268 350L292 334M168 318L196 308" stroke="#c8fbff" stroke-width="1.3" opacity=".85"/>
+              <rect x="202" y="302" width="16" height="4" rx="1" fill="#7af7ff" opacity=".9" transform="rotate(-22 210 304)"/>
+              <rect x="248" y="388" width="15" height="4" rx="1" fill="#3ad8ff" opacity=".9" transform="rotate(32 255 390)"/>
+              <rect x="146" y="380" width="14" height="3.5" rx="1" fill="#64ecff" opacity=".8" transform="rotate(-52 153 382)"/>
+              <path d="M122 438C136 466 186 456 224 430C260 406 288 368 302 320" fill="none" stroke="#bff8ff" stroke-width="1.1" opacity=".8"/>
+            </g>
+            <!-- fore wing -->
+            <path d="M292 228C250 176 196 104 128 62C96 42 60 36 44 56C30 74 44 104 60 126C44 146 38 176 58 198C86 228 146 248 206 256C246 260 276 250 292 240Z" fill="url(#wingGlass)" stroke="url(#cyanEdge)" stroke-width="3.4"/>
+            <g clip-path="url(#clipFore)">
+              <rect x="34" y="30" width="265" height="235" fill="url(#bluePrint)"/>
+              <rect x="34" y="30" width="265" height="235" fill="url(#hexMesh)" opacity=".85"/>
+              <!-- armor ribs -->
+              <path d="M288 232L236 184L168 124L104 78L62 60" fill="none" stroke="url(#armor)" stroke-width="8" stroke-linejoin="round" opacity=".92"/>
+              <path d="M286 238L222 236L142 214L76 184" fill="none" stroke="url(#armorDark)" stroke-width="6" stroke-linejoin="round" opacity=".9"/>
+              <!-- glowing circuit bus -->
+              <path d="M288 232L236 184L168 124L104 78L62 60" fill="none" stroke="#67f2ff" stroke-width="2" filter="url(#glow)"/>
+              <path d="M286 238L222 236L142 214L76 184" fill="none" stroke="#36d9ff" stroke-width="1.7" filter="url(#glowSoft)"/>
+              <path d="M236 184L212 152L158 146L96 148L64 136M168 124L140 102L90 96M222 236L188 206L128 182L98 188M142 214L118 224L76 212" fill="none" stroke="#42cbff" stroke-width="1.5" filter="url(#glowSoft)"/>
+              <!-- ring nodes -->
+              <circle cx="116" cy="116" r="22" fill="#031128" fill-opacity=".75" stroke="#4de0ff" stroke-width="2.3" filter="url(#glowSoft)"/>
+              <circle cx="116" cy="116" r="14" fill="none" stroke="#b8f9ff" stroke-width="1.4"/><circle cx="116" cy="116" r="5.5" fill="#68f3ff" filter="url(#glow)"/>
+              <circle cx="84" cy="182" r="14" fill="#031128" fill-opacity=".7" stroke="#36ceff" stroke-width="1.9"/>
+              <circle cx="84" cy="182" r="8" fill="none" stroke="#a2f5ff" stroke-width="1"/><circle cx="84" cy="182" r="3.4" fill="#70f4ff"/>
+              <circle cx="178" cy="226" r="9" fill="#031128" stroke="#38c9ff" stroke-width="1.5"/><circle cx="178" cy="226" r="3" fill="#9bf8ff"/>
+              <!-- nodes & leds -->
+              <circle cx="62" cy="60" r="4.5" fill="#d8fdff" filter="url(#glow)"/><circle cx="64" cy="136" r="3.6" fill="#6cf2ff"/><circle cx="90" cy="96" r="3" fill="#42d0ff"/><circle cx="76" cy="184" r="3.2" fill="#90f7ff"/>
+              <rect x="204" y="112" width="18" height="4" rx="1" fill="#8ef9ff" opacity=".9" transform="rotate(37 213 114)"/>
+              <rect x="152" y="168" width="16" height="3.5" rx="1" fill="#42d7ff" opacity=".9" transform="rotate(18 160 170)"/>
+              <rect x="100" y="202" width="15" height="3.5" rx="1" fill="#57e5ff" opacity=".85" transform="rotate(-14 108 204)"/>
+              <path d="M44 56C30 74 44 104 60 126C44 146 38 176 58 198" fill="none" stroke="#e4fdff" stroke-width="1.3" opacity=".9"/>
+            </g>
+            <!-- mechanical root joints / struts over wing -->
+            <path d="M288 232L232 178L170 122L118 82" fill="none" stroke="#0c131d" stroke-width="7" stroke-linecap="round"/>
+            <path d="M288 232L232 178L170 122L118 82" fill="none" stroke="url(#armorLight)" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M288 240L214 242L140 218L86 190" fill="none" stroke="#0c131d" stroke-width="6" stroke-linecap="round"/>
+            <path d="M288 240L214 242L140 218L86 190" fill="none" stroke="url(#armorLight)" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+            <path d="M290 250L246 300L212 350L180 404" fill="none" stroke="#0c131d" stroke-width="6.5" stroke-linecap="round"/>
+            <path d="M290 250L246 300L212 350L180 404" fill="none" stroke="url(#armorLight)" stroke-width="2.3" stroke-linecap="round"/>
+            <g stroke="#9ff6ff" stroke-width="1.6" fill="#0a1422">
+              <circle cx="232" cy="178" r="7"/><circle cx="170" cy="122" r="6"/><circle cx="118" cy="82" r="5"/>
+              <circle cx="214" cy="242" r="6"/><circle cx="140" cy="218" r="5"/><circle cx="246" cy="300" r="6"/><circle cx="212" cy="350" r="5"/><circle cx="180" cy="404" r="4.5"/>
+            </g>
+            <g fill="#7df7ff">
+              <circle cx="232" cy="178" r="2.4"/><circle cx="170" cy="122" r="2.1"/><circle cx="246" cy="300" r="2.1"/><circle cx="212" cy="350" r="1.8"/>
+            </g>
+          </g>
+
+          <!-- ============ SKIN B : 碳纤蜂巢机甲翼 (ref pic/2) ============ -->
+          <g id="carbonWing">
+            <!-- hind wing -->
+            <path d="M296 244C258 266 214 292 176 330C138 368 110 410 122 438C136 466 186 456 224 430C260 406 288 368 302 320C306 292 302 266 296 244Z" fill="url(#carbonWeave)" stroke="#354658" stroke-width="3.6"/>
+            <g clip-path="url(#clipHind)">
+              <rect x="100" y="240" width="215" height="235" fill="url(#hexMeshDark)" opacity=".95"/>
+              <path d="M296 244C258 266 214 292 176 330C138 368 110 410 122 438" fill="none" stroke="#3ad7ff" stroke-width="2.2" filter="url(#glow)"/>
+              <path d="M292 260L248 302L214 350L184 404L160 442" fill="none" stroke="#18222e" stroke-width="9" stroke-linecap="round"/>
+              <path d="M292 260L248 302L214 350L184 404L160 442" fill="none" stroke="#62778c" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M240 304L204 316L168 354L142 400M214 350L246 370L276 358" fill="none" stroke="#273646" stroke-width="7" stroke-linecap="round"/>
+              <path d="M240 304L204 316L168 354L142 400M214 350L246 370L276 358" fill="none" stroke="#516579" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="236" cy="372" r="17" fill="#070c12" stroke="#40566b" stroke-width="2.2"/><circle cx="236" cy="372" r="8" fill="none" stroke="#36d7ff" stroke-width="1.8" filter="url(#glowSoft)"/><circle cx="236" cy="372" r="2.6" fill="#a6f9ff"/>
+              <circle cx="160" cy="414" r="6" fill="#0a121a" stroke="#48dcff" stroke-width="1.6"/>
+              <circle cx="192" cy="334" r="4" fill="#0a121a" stroke="#7b92a8" stroke-width="1.2"/><circle cx="268" cy="348" r="4" fill="#0a121a" stroke="#7b92a8" stroke-width="1.2"/>
+              <path d="M116 430C132 458 182 450 220 424" fill="none" stroke="#35cfff" stroke-width="1.4" opacity=".8" filter="url(#glowSoft)"/>
+            </g>
+            <!-- fore wing -->
+            <path d="M292 228C250 176 196 104 128 62C96 42 60 36 44 56C30 74 44 104 60 126C44 146 38 176 58 198C86 228 146 248 206 256C246 260 276 250 292 240Z" fill="url(#carbonWeave)" stroke="#354658" stroke-width="3.8"/>
+            <g clip-path="url(#clipFore)">
+              <rect x="34" y="30" width="265" height="235" fill="url(#hexMeshDark)" opacity="1"/>
+              <rect x="34" y="30" width="265" height="235" fill="url(#hexMesh)" opacity=".16"/>
+              <!-- outer glowing edge accent -->
+              <path d="M44 56C30 74 44 104 60 126C44 146 38 176 58 198" fill="none" stroke="#39d8ff" stroke-width="2.4" filter="url(#glow)"/>
+              <!-- heavy carbon ribs -->
+              <path d="M288 232L234 182L168 124L108 82L62 60" fill="none" stroke="#101821" stroke-width="12" stroke-linejoin="round"/>
+              <path d="M288 232L234 182L168 124L108 82L62 60" fill="none" stroke="#5b7086" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M286 238L222 238L148 216L80 186" fill="none" stroke="#101821" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M286 238L222 238L148 216L80 186" fill="none" stroke="#4d6176" stroke-width="2.6" stroke-linejoin="round"/>
+              <path d="M234 182L196 150L140 140L96 148M168 124L136 108L92 108M222 238L176 208L120 190M148 216L112 222" fill="none" stroke="#0d151d" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M234 182L196 150L140 140L96 148M168 124L136 108L92 108M222 238L176 208L120 190M148 216L112 222" fill="none" stroke="#5a6f83" stroke-width="1.9" stroke-linejoin="round"/>
+              <!-- small sensor glints on ribs -->
+              <circle cx="172" cy="122" r="4.4" fill="#071019" stroke="#a5fbff" stroke-width="1.6"/><circle cx="172" cy="122" r="1.6" fill="#6ff3ff"/>
+              <circle cx="116" cy="142" r="3.6" fill="#071019" stroke="#8ceeff" stroke-width="1.4"/><circle cx="116" cy="142" r="1.2" fill="#52dcff"/>
+              <circle cx="230" cy="180" r="4.4" fill="#071019" stroke="#a5fbff" stroke-width="1.6"/><circle cx="230" cy="180" r="1.6" fill="#6ff3ff"/>
+              <circle cx="218" cy="236" r="3.8" fill="#071019" stroke="#8ceeff" stroke-width="1.4"/>
+              <path d="M148 140L110 100M196 150L186 90M176 208L104 178" fill="none" stroke="#1a2735" stroke-width="1.2"/>
+              <!-- faint blueprint traces under mesh -->
+              <path d="M272 222L228 184L170 140L120 104M248 238L190 224L136 202" fill="none" stroke="#1e94cc" stroke-width="1" opacity=".55" stroke-dasharray="4 3"/>
+            </g>
+            <path d="M288 232L232 178L170 122L124 86" fill="none" stroke="#0b1118" stroke-width="8" stroke-linecap="round"/>
+            <path d="M288 232L232 178L170 122L124 86" fill="none" stroke="#8299ad" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M290 250L246 300L212 350L180 404" fill="none" stroke="#0b1118" stroke-width="8" stroke-linecap="round"/>
+            <path d="M290 250L246 300L212 350L180 404" fill="none" stroke="#8299ad" stroke-width="2.2" stroke-linecap="round"/>
+            <g stroke="#6fe9ff" stroke-width="1.3" fill="#0b121a" opacity=".95">
+              <circle cx="232" cy="178" r="6.5"/><circle cx="170" cy="122" r="5.5"/><circle cx="124" cy="86" r="4.5"/><circle cx="246" cy="300" r="6"/><circle cx="212" cy="350" r="5"/><circle cx="180" cy="404" r="4"/>
+            </g>
+          </g>
+
+          <!-- ============ SKIN C : 双模融合翼 (碳纤 + 电路) ============ -->
+          <g id="hybridWing">
+            <path d="M296 244C258 266 214 292 176 330C138 368 110 410 122 438C136 466 186 456 224 430C260 406 288 368 302 320C306 292 302 266 296 244Z" fill="url(#wingCarbon)" stroke="url(#cyanEdge)" stroke-width="3"/>
+            <g clip-path="url(#clipHind)">
+              <rect x="100" y="240" width="215" height="235" fill="url(#hexMesh)" opacity=".9"/>
+              <path d="M290 258L250 298L212 344L182 398L156 442M212 344L244 366L276 356M250 298L216 310L178 352L146 392" fill="none" stroke="#44dcff" stroke-width="1.8" filter="url(#glowSoft)"/>
+              <circle cx="230" cy="372" r="21" fill="#031126" fill-opacity=".7" stroke="#54e4ff" stroke-width="2.1"/><circle cx="230" cy="372" r="12" fill="none" stroke="#a8f7ff" stroke-width="1.2"/><circle cx="230" cy="372" r="5" fill="#7bf5ff" filter="url(#glow)"/>
+              <circle cx="156" cy="416" r="11" fill="#031126" stroke="#36d7ff" stroke-width="1.8"/><circle cx="156" cy="416" r="4" fill="#8efaff"/>
+            </g>
+            <path d="M292 228C250 176 196 104 128 62C96 42 60 36 44 56C30 74 44 104 60 126C44 146 38 176 58 198C86 228 146 248 206 256C246 260 276 250 292 240Z" fill="url(#wingCarbon)" stroke="url(#cyanEdge)" stroke-width="3.2"/>
+            <g clip-path="url(#clipFore)">
+              <rect x="34" y="30" width="265" height="235" fill="url(#hexMesh)" opacity=".95"/>
+              <path d="M288 232L234 182L168 124L108 82L62 60" fill="none" stroke="#0d161f" stroke-width="10" stroke-linejoin="round"/>
+              <path d="M288 232L234 182L168 124L108 82L62 60" fill="none" stroke="#58eeff" stroke-width="2" filter="url(#glow)"/>
+              <path d="M286 238L222 238L148 216L80 186" fill="none" stroke="#0d161f" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M286 238L222 238L148 216L80 186" fill="none" stroke="#39d6ff" stroke-width="1.8" filter="url(#glowSoft)"/>
+              <path d="M234 182L196 150L140 140L96 148M168 124L136 108L92 108M222 238L176 208L120 190" fill="none" stroke="#44d2ff" stroke-width="1.4" filter="url(#glowSoft)"/>
+              <circle cx="116" cy="116" r="22" fill="#031128" fill-opacity=".78" stroke="#4de0ff" stroke-width="2.2" filter="url(#glowSoft)"/>
+              <circle cx="116" cy="116" r="13" fill="none" stroke="#b8f9ff" stroke-width="1.3"/><circle cx="116" cy="116" r="5" fill="#68f3ff" filter="url(#glow)"/>
+              <circle cx="84" cy="182" r="13" fill="#031128" stroke="#36ceff" stroke-width="1.8"/><circle cx="84" cy="182" r="5" fill="#70f4ff"/>
+              <circle cx="172" cy="122" r="4.4" fill="#071019" stroke="#a5fbff" stroke-width="1.5"/><circle cx="172" cy="122" r="1.5" fill="#6ff3ff"/>
+              <rect x="204" y="112" width="18" height="4" rx="1" fill="#8ef9ff" opacity=".9" transform="rotate(37 213 114)"/>
+              <rect x="152" y="168" width="16" height="3.5" rx="1" fill="#42d7ff" opacity=".9" transform="rotate(18 160 170)"/>
+            </g>
+            <path d="M288 232L232 178L170 122L124 86" fill="none" stroke="#0b1118" stroke-width="8" stroke-linecap="round"/>
+            <path d="M288 232L232 178L170 122L124 86" fill="none" stroke="url(#armorLight)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M290 250L246 300L212 350L180 404" fill="none" stroke="#0b1118" stroke-width="7" stroke-linecap="round"/>
+            <path d="M290 250L246 300L212 350L180 404" fill="none" stroke="url(#armorLight)" stroke-width="2.2" stroke-linecap="round"/>
+            <g stroke="#a5f6ff" stroke-width="1.5" fill="#0a1422"><circle cx="232" cy="178" r="6.5"/><circle cx="170" cy="122" r="5.5"/><circle cx="124" cy="86" r="4.5"/><circle cx="246" cy="300" r="6"/><circle cx="212" cy="350" r="5"/></g>
+          </g>
+        </defs>
+
+        <!-- ===== WINGS ===== -->
+        <g id="wings">
+          <g class="bfly-variant active" data-skin="0">
+            <g class="wing left"><use href="#cyberWing"/></g>
+            <g class="wing right"><g transform="translate(620,0) scale(-1,1)"><use href="#cyberWing"/></g></g>
+          </g>
+          <g class="bfly-variant" data-skin="1">
+            <g class="wing left"><use href="#carbonWing"/></g>
+            <g class="wing right"><g transform="translate(620,0) scale(-1,1)"><use href="#carbonWing"/></g></g>
+          </g>
+          <g class="bfly-variant" data-skin="2">
+            <g class="wing left"><use href="#hybridWing"/></g>
+            <g class="wing right"><g transform="translate(620,0) scale(-1,1)"><use href="#hybridWing"/></g></g>
+          </g>
+        </g>
+
+        <!-- ===== MECHANICAL BODY ===== -->
+        <g id="body" filter="url(#bodyShadow)">
+          <!-- antennae -->
+          <path d="M300 160C288 136 278 114 268 88M320 160C332 136 342 114 352 88" fill="none" stroke="#0a1119" stroke-width="5" stroke-linecap="round"/>
+          <path d="M300 160C288 136 278 114 268 88M320 160C332 136 342 114 352 88" fill="none" stroke="#93a9bc" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="268" cy="88" r="4.2" fill="#0b1420" stroke="#7ff5ff" stroke-width="1.6"/><circle cx="352" cy="88" r="4.2" fill="#0b1420" stroke="#7ff5ff" stroke-width="1.6"/>
+          <circle cx="268" cy="88" r="1.6" fill="#c9fdff"/><circle cx="352" cy="88" r="1.6" fill="#c9fdff"/>
+          <!-- head -->
+          <path d="M310 148C330 148 343 164 341 184C339 201 326 211 310 211C294 211 281 201 279 184C277 164 290 148 310 148Z" fill="url(#bodyGrad)" stroke="#6b8094" stroke-width="2"/>
+          <path d="M290 166L298 158L310 154L322 158L330 166" fill="none" stroke="#c9e9f7" stroke-width="1.5" opacity=".7"/>
+          <circle cx="296" cy="184" r="10" fill="url(#eyeGlow)" opacity=".55"/><circle cx="324" cy="184" r="10" fill="url(#eyeGlow)" opacity=".55"/>
+          <circle class="eye-core" cx="296" cy="184" r="5.2" fill="var(--eye,#39edff)" filter="url(#glowSoft)"/><circle class="eye-core" cx="324" cy="184" r="5.2" fill="var(--eye,#39edff)" filter="url(#glowSoft)"/>
+          <circle cx="296" cy="184" r="2" fill="#fff"/><circle cx="324" cy="184" r="2" fill="#fff"/>
+          <rect x="304" y="196" width="12" height="3" rx="1.5" fill="#3fe3ff" opacity=".8"/>
+          <!-- thorax -->
+          <path d="M310 204L346 224L342 266L310 286L278 266L274 224Z" fill="url(#bodyGrad)" stroke="#72879b" stroke-width="2.2"/>
+          <path d="M310 212L336 228L333 260L310 274L287 260L284 228Z" fill="url(#armorDark)" stroke="#4e6378" stroke-width="1.3"/>
+          <circle cx="310" cy="241" r="15" fill="#0a1018" stroke="#93a8bb" stroke-width="2"/>
+          <circle cx="310" cy="241" r="9" fill="none" stroke="#3fe2ff" stroke-width="1.6" filter="url(#glowSoft)"/>
+          <circle cx="310" cy="241" r="3.5" fill="#d7fdff"/>
+          <path d="M288 214L278 226M332 214L342 226M288 270L280 264M332 270L340 264" stroke="#a8c4d8" stroke-width="1.6" opacity=".7"/>
+          <rect x="298" y="222" width="6" height="10" rx="1" fill="#172432" stroke="#6990aa" stroke-width=".8"/>
+          <rect x="316" y="222" width="6" height="10" rx="1" fill="#172432" stroke="#6990aa" stroke-width=".8"/>
+          <!-- wing root gears -->
+          <g fill="#0b131d" stroke="#86a0b4" stroke-width="1.8"><circle cx="283" cy="228" r="8"/><circle cx="337" cy="228" r="8"/><circle cx="288" cy="254" r="7"/><circle cx="332" cy="254" r="7"/></g>
+          <g fill="#5ef0ff"><circle cx="283" cy="228" r="2.4"/><circle cx="337" cy="228" r="2.4"/><circle cx="288" cy="254" r="2.1"/><circle cx="332" cy="254" r="2.1"/></g>
+          <!-- abdomen -->
+          <path d="M294 280C288 316 294 360 310 398C326 360 332 316 326 280Z" fill="url(#abdGrad)" stroke="#7c93a8" stroke-width="2"/>
+          <path d="M293 300H327M294 320H326M296 340H324M300 360H320M304 380H316" stroke="#04080e" stroke-width="3.2" opacity=".85"/>
+          <path d="M310 286V392" stroke="#9ff7ff" stroke-width="1.5" opacity=".75" filter="url(#glowSoft)"/>
+          <circle cx="310" cy="398" r="5.5" fill="#0b1420" stroke="#7ff5ff" stroke-width="1.8"/><circle cx="310" cy="398" r="2.2" fill="var(--eye,#7ff5ff)"/>
+        </g>
+      </svg>
+
+      <div class="hud-metric m-top"><span>FLAP FREQ</span><b id="hud-hz">0.00</b><i>Hz</i></div>
+      <div class="hud-metric m-left"><span>AMPLITUDE</span><b id="hud-amp">0</b><i>deg</i></div>
+      <div class="hud-metric m-right"><span>PHASE</span><b id="hud-phase">0</b><i>deg</i></div>
+      <div class="hud-metric m-bottom"><span>LOOP</span><b id="hud-loop">0</b><i>us</i></div>
+    </div>
+    <div class="skin-bar">
+      <span class="skin-cap">WING SKIN <b id="v-skin">A · 蓝图电路装甲</b></span>
+      <div class="skin-switch" role="group" aria-label="电子蝴蝶皮肤样式">
+        <button type="button" data-skin="0" class="on"><i>A</i>蓝图电路</button>
+        <button type="button" data-skin="1"><i>B</i>碳纤蜂巢</button>
+        <button type="button" data-skin="2"><i>C</i>双模融合</button>
+      </div>
+    </div>
+    <div class="stage-foot">
+      <div class="chip"><span>WING L</span><b id="st-wl">1520</b> μs</div>
+      <div class="chip"><span>WING R</span><b id="st-wr">1520</b> μs</div>
+      <div class="chip"><span>TAIL P</span><b id="st-tp">1520</b> μs</div>
+      <div class="chip"><span>TAIL R</span><b id="st-tr">1520</b> μs</div>
+    </div>
+  </section>
+
+  <!-- ================= RIGHT : TELEMETRY ================= -->
+  <section class="panel telemetry">
+    <div class="panel-head"><span class="idx">02</span><h2>遥测总线</h2><span class="tag">TELEMETRY</span></div>
+
+    <div class="tele-top">
+      <div class="battery">
+        <svg viewBox="0 0 120 120" class="ring">
+          <circle cx="60" cy="60" r="50" class="ring-bg"/>
+          <circle cx="60" cy="60" r="50" class="ring-val" id="batt-ring"/>
+        </svg>
+        <div class="battery-txt"><b id="v-vbat">0.00</b><span>VOLTS · 1S 4.35V</span><em id="v-battpct">0%</em></div>
+      </div>
+      <div class="attitude-wrap">
+        <canvas id="attitude" width="260" height="170"></canvas>
+        <div class="att-label">ATTITUDE · MPU6050</div>
+        <div class="att-vals"><span>ROLL <b id="v-rollang">0.0°</b></span><span>PITCH <b id="v-pitchang">0.0°</b></span></div>
+      </div>
+    </div>
+
+    <div class="power-row">
+      <div class="power-card" id="cur-card"><span>SERVO CURRENT · INA180</span><b id="v-curr">0.00<i>A</i></b><em id="v-oc">PROTECT OK</em></div>
+      <div class="power-card"><span>STALL TRIPS · 10mΩ SHUNT</span><b id="v-trips">0</b><em>限流 4.5A · 120ms 切断</em></div>
+    </div>
+
+    <div class="servo-list">
+      <div class="servo-item"><div class="servo-name"><b>CH1</b> 左翼 LEFT</div><div class="bar"><i id="bar0"></i></div><span id="sv0">1520</span></div>
+      <div class="servo-item"><div class="servo-name"><b>CH2</b> 右翼 RIGHT</div><div class="bar"><i id="bar1"></i></div><span id="sv1">1520</span></div>
+      <div class="servo-item"><div class="servo-name"><b>CH3</b> 尾俯仰 PITCH</div><div class="bar"><i id="bar2"></i></div><span id="sv2">1520</span></div>
+      <div class="servo-item"><div class="servo-name"><b>CH4</b> 尾滚转 ROLL</div><div class="bar"><i id="bar3"></i></div><span id="sv3">1520</span></div>
+    </div>
+
+    <div class="kv-grid">
+      <div><span>GYRO Z</span><b id="v-gyro">0.0</b><i>°/s</i></div>
+      <div><span>ACCEL</span><b id="v-accel">0.00</b><i>g</i></div>
+      <div><span>TEMP</span><b id="v-temp">0.0</b><i>°C</i></div>
+      <div><span>PACKETS</span><b id="v-pkts">0</b><i>ok</i></div>
+    </div>
+  </section>
+</main>
+
+<section class="panel campanel">
+  <div class="panel-head"><span class="idx">04</span><h2>OV3660 图传</h2><span class="tag">CAMERA · DVP 8-BIT · MJPEG</span></div>
+  <div class="cam-grid">
+    <div class="cam-view">
+      <img id="cam-img" alt="OV3660 实时图传" />
+      <div class="cam-placeholder" id="cam-placeholder">
+        <b>CAMERA STANDBY</b>
+        <span>J9 · OV3660 · 640×480 JPEG</span>
+        <i>点击「开启图传」建立 MJPEG 视频流</i>
+      </div>
+      <span class="cam-badge" id="cam-badge">OFFLINE</span>
+    </div>
+    <div class="cam-side">
+      <div class="cam-btns">
+        <button type="button" class="cam-btn primary" id="cam-start">开启图传</button>
+        <button type="button" class="cam-btn" id="cam-stop">停止</button>
+        <button type="button" class="cam-btn" id="cam-snap">抓拍</button>
+      </div>
+      <div class="cam-meta">
+        <div><span>SENSOR</span><b id="cam-sensor">OV3660</b></div>
+        <div><span>STREAM</span><b id="cam-state">STANDBY</b></div>
+        <div><span>RESOLUTION</span><b>640 × 480</b></div>
+        <div><span>SCCB</span><b>I2C 8 / 9</b></div>
+      </div>
+      <p class="cam-note">图传接口 J9 为 2×9P 2.54 mm DVP 模组座；SCCB 与 MPU6050 共用 I²C 总线，XCLK 20 MHz。若实时流卡顿，可先「停止」再抓拍单帧。</p>
+    </div>
+  </div>
+</section>
+
+<section class="panel ledpanel">
+  <div class="panel-head"><span class="idx">05</span><h2>灯带矩阵</h2><span class="tag">LED STRIP · 1.25/2P ×2 · 5V</span></div>
+  <div class="led-grid">
+    <div class="led-card" data-strip="0">
+      <div class="led-head"><span class="led-dot a"></span><b>STRIP A</b><em>J7 · GPIO13</em><span class="led-state" id="led-state-0">呼吸</span></div>
+      <div class="led-visual"><i id="ledglow-0"></i><div class="led-strip" id="ledstrip-0"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="led-modes" id="ledmodes-0">
+        <button data-mode="0">OFF</button><button data-mode="1">常亮</button><button data-mode="2" class="on">呼吸</button><button data-mode="3">频闪</button><button data-mode="4">翼律动</button><button data-mode="5">流水</button>
+      </div>
+      <div class="slider-row"><label>亮度 BRIGHTNESS<span id="ledb-0">60%</span></label><input type="range" id="ledbright-0" min="0" max="100" step="1" value="60"></div>
+    </div>
+    <div class="led-card" data-strip="1">
+      <div class="led-head"><span class="led-dot b"></span><b>STRIP B</b><em>J8 · GPIO14</em><span class="led-state" id="led-state-1">呼吸</span></div>
+      <div class="led-visual"><i id="ledglow-1"></i><div class="led-strip b" id="ledstrip-1"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="led-modes" id="ledmodes-1">
+        <button data-mode="0">OFF</button><button data-mode="1">常亮</button><button data-mode="2" class="on">呼吸</button><button data-mode="3">频闪</button><button data-mode="4">翼律动</button><button data-mode="5">流水</button>
+      </div>
+      <div class="slider-row"><label>亮度 BRIGHTNESS<span id="ledb-1">60%</span></label><input type="range" id="ledbright-1" min="0" max="100" step="1" value="60"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel tune">
+  <div class="panel-head"><span class="idx">03</span><h2>飞控参数整定</h2><span class="tag">FLIGHT TUNING</span></div>
+  <div class="tune-grid">
+    <div class="tune-item"><label>扑翼下限 FREQ MIN <b id="v-fmin">1.5</b> Hz</label><input type="range" id="rng-fmin" min="1" max="6" step="0.1" value="1.5"></div>
+    <div class="tune-item"><label>扑翼上限 FREQ MAX <b id="v-fmax">11.0</b> Hz</label><input type="range" id="rng-fmax" min="5" max="16" step="0.1" value="11"></div>
+    <div class="tune-item"><label>基准振幅 AMP BASE <b id="v-amp">46</b> °</label><input type="range" id="rng-amp" min="20" max="62" step="1" value="46"></div>
+    <div class="tune-item"><label>IMU 增稳 ASSIST <b id="v-assist">0.35</b></label><input type="range" id="rng-assist" min="0" max="1" step="0.01" value="0.35"></div>
+  </div>
+</section>
+
+<footer class="logbar">
+  <div class="log-head"><i></i> SYSTEM LOG <span id="v-clock">--:--:--</span></div>
+  <div class="log-body" id="log"></div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
