@@ -1,0 +1,64 @@
+{
+  "u1u3": {
+    "signedGapMil": 44.194,
+    "overlapX": "197.637",
+    "overlapY": "-44.194",
+    "sameLayer": true,
+    "u1Box": [
+      220.631,
+      2238.013,
+      929.369,
+      3241.987
+    ],
+    "u3Box": [
+      676.181,
+      1996.181,
+      873.819,
+      2193.819
+    ]
+  },
+  "bodies3dCollisions": [],
+  "counts": {
+    "comps": 125,
+    "pads": 467,
+    "lines": 3700,
+    "vias": 479,
+    "strings": 20,
+    "nets": 96
+  },
+  "clearanceCount": 59,
+  "connectionCount": 19,
+  "u3PadsInClearance": {
+    "U3_20": 4,
+    "U3_29": 22,
+    "U3_21": 2,
+    "U3_27": 1,
+    "U3_23": 5,
+    "U3_6": 3,
+    "U3_7": 4,
+    "U3_25": 4,
+    "U3_24": 3,
+    "U3_11": 1,
+    "U3_12": 2,
+    "U3_14": 2,
+    "U3_9": 2,
+    "U3_10": 2,
+    "U3_28": 2
+  },
+  "connectionNets": {
+    "GND": 2,
+    "3V3": 2,
+    "5V": 3,
+    "CH_DTR": 2,
+    "CH_V3": 2,
+    "USBD_N": 2,
+    "USBD_P": 2,
+    "USB_RXD": 2,
+    "USB_TXD": 2
+  },
+  "clearanceTypes": {
+    "Track to SMD Pad": 36,
+    "SMD Pad to Via": 13,
+    "SMD Pad to Hole": 10
+  }
+}

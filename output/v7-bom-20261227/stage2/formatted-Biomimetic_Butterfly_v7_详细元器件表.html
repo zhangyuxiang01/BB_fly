@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<title>Biomimetic_Butterfly v7 详细元器件表</title>
+<style>
+:root {
+  --ff-body: "SimSun", "宋体", serif;
+  --ff-heading: "SimHei", "黑体", sans-serif;
+  --fs-h1: 16pt;
+  --fs-h2: 14pt;
+  --fs-body: 12pt;
+  --fs-table: 10.5pt;
+  --fs-cover-title: 28pt;
+  --fs-cover-sub: 15pt;
+  --fw-bold: 700;
+  --fw-normal: 400;
+  --lh-body: 1.6;
+  --color-primary: #1F4E79;
+  --color-text: #212121;
+  --color-muted: #595959;
+  --color-border: #C9D3DF;
+  --color-head-bg: #DCE6F2;
+  --color-alt-bg: #F5F8FC;
+  --color-cover-bg: #EEF4FB;
+  --spacing-paragraph: 0.75em;
+  --spacing-section: 1.8em;
+  --margin-page: 2.0cm;
+  --margin-landscape: 1.5cm;
+}
+@page {
+  margin: var(--margin-page);
+  @bottom-center { content: counter(page); font-family: var(--ff-body); font-size: var(--fs-table); }
+}
+@page cover {
+  margin: var(--margin-page);
+  @bottom-center { content: none; }
+}
+@page landscape {
+  margin: var(--margin-landscape);
+  @bottom-center { content: counter(page); font-family: var(--ff-body); font-size: var(--fs-table); }
+}
+section[role="cover"] { page: cover; }
+section[role="body"] { page: auto; }
+section[role="appendix"] { page: landscape; }
+body { font-family: var(--ff-body); font-size: var(--fs-body); line-height: var(--lh-body); color: var(--color-text); }
+p { font-family: var(--ff-body); font-size: var(--fs-body); text-indent: 2em; margin-top: var(--spacing-paragraph); margin-bottom: var(--spacing-paragraph); }
+h1 { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+h2 { font-family: var(--ff-heading); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-primary); margin-top: var(--spacing-section); margin-bottom: var(--spacing-paragraph); }
+table { width: 100%; border-collapse: collapse; font-family: var(--ff-body); font-size: var(--fs-table); margin-top: var(--spacing-paragraph); margin-bottom: var(--spacing-paragraph); }
+caption { font-family: var(--ff-heading); font-size: var(--fs-h2); font-weight: var(--fw-bold); color: var(--color-primary); text-align: left; margin-bottom: var(--spacing-paragraph); }
+th, td { border: 0.5pt solid var(--color-border); padding: 0.25em 0.35em; text-align: left; vertical-align: middle; }
+thead th { background-color: var(--color-head-bg); font-weight: var(--fw-bold); color: var(--color-primary); }
+tbody tr:nth-child(even) { background-color: var(--color-alt-bg); }
+.cover-title { font-family: var(--ff-heading); font-size: var(--fs-cover-title); font-weight: var(--fw-bold); color: var(--color-primary); text-align: center; text-indent: 0; margin-top: 6em; }
+.cover-sub { font-family: var(--ff-body); font-size: var(--fs-cover-sub); color: var(--color-muted); text-align: center; text-indent: 0; }
+.cover-meta { font-family: var(--ff-body); font-size: var(--fs-body); color: var(--color-muted); text-align: center; text-indent: 0; margin-top: 3em; }
+.toc-title { font-family: var(--ff-heading); font-size: var(--fs-h1); font-weight: var(--fw-bold); color: var(--color-primary); text-indent: 0; margin-top: 2em; }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list { font-family: var(--ff-body); font-size: var(--fs-body); }
+.toc-list li { margin-top: var(--spacing-paragraph); }
+.num { text-align: center; }
+</style>
+</head>
+<body>
+
+<section role="cover">
+  <p class="cover-title">Biomimetic_Butterfly v7 详细元器件表</p>
+  <p class="cover-sub">仿生扑翼蝴蝶飞控 PCB · 最终核查版 BOM 与贴片坐标明细</p>
+  <p class="cover-meta">工程：X-Hub/Biomimetic_Butterfly v7（uuid 2c679fad7119476ea927c740ae70489d）</p>
+  <p class="cover-meta">板框 30 × 80 mm · 4 层 1.6 mm 1 oz · 125 器件 / 467 焊盘 / 96 网络</p>
+  <p class="cover-meta">核查与导出日期：2026-12-27</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目录</p>
+  <ol class="toc-list">
+    <li><a href="#section-1">一、核查结论与制造数据</a></li>
+    <li><a href="#section-2">二、功能分区统计</a></li>
+    <li><a href="#section-3">三、125 器件详细明细表</a></li>
+    <li><a href="#section-4">四、最终打样文件与关键器件资料</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+<h1 id="section-1">一、核查结论与制造数据</h1>
+<p>本表依据 2026-12-27 最终核查通过的在线工程 X-Hub/Biomimetic_Butterfly v7 导出数据整理，来源为 Biomimetic_Butterfly_v7_FINAL_BOM.csv、Biomimetic_Butterfly_v7_FINAL_PickAndPlace.csv、Biomimetic_Butterfly_v7_FINAL_Netlist.net，以及原理图 P1 / P2_POWER_PROT 与 PCB1 的实时检查结果。</p>
+<p>原理图与 PCB 位号一致：125 / 125（无重复、无缺漏）；网表逐引脚比对 421 引脚 / 96 网络，差异 0。原理图 DRC：P1 与 P2 均为 0 error（175 条 warning 为网格与命名类提示）。</p>
+<p>PCB 严格 DRC：passed，0 error / 0 warning / 0 飞线；覆铜 2 处（Bottom 与 Inner1，均为 GND）；4 层板 Top / Inner1 / Inner2 / Bottom，1.6 mm，1 oz。器件总数 125，焊盘 467，走线 3700，过孔 479，功能文字标注 20 条；顶层 Top 40 个、底层 Bottom 85 个；17 个功能分区；封装 31 种；器件型号 60 种（BOM 61 行物料）。</p>
+<p>38 个空网络焊盘全部为芯片 NC 引脚：U1 4 个、U2 10 个、U3 16 个、U5 1 个、U6 2 个、U19 1 个、U20 1 个、J9 3 个。本轮核查发现并修正 PCB 丝印版本文字由 BFLY-FCS V1.0 / REV1.0 4L1.6 更新为 BFLY-FCS V7.0 / REV7.0 4L1.6，修正后复验严格 DRC 0、飞线 0。</p>
+<p>唯一遗留 3D 外形提示：U1（ESP32-S3-WROOM-1 模块外形包围盒）与 U3（CH9102X QFN 5×5 mm）同层投影重叠 10.81 mil（0.274 mm），焊盘无重叠、DRC 不报；贴片前以干摆 + 0.20 mm 塞尺确认金属罩与芯片实体间隙。</p>
+<table>
+<caption>表 1　V7 实际位号与早期文档对照（采购与贴片以本表为准）</caption>
+<thead><tr>
+<th>电路功能</th>
+<th>V7 最终位号</th>
+<th>早期文档位号</th>
+</tr></thead><tbody>
+<tr>
+<td>1S 线性充电管理 LGS4056HEP-4.35</td>
+<td>U17</td>
+<td>U14</td>
+</tr>
+<tr>
+<td>四通道光耦 TLP281-4</td>
+<td>U18</td>
+<td>U13</td>
+</tr>
+<tr>
+<td>整机高边负载开关 AO4407A</td>
+<td>Q10</td>
+<td>Q8（网络名仍为 Q8_G）</td>
+</tr>
+<tr>
+<td>舵机电流采样 10mΩ 2512</td>
+<td>R46</td>
+<td>R31</td>
+</tr>
+</tbody></table><h1 id="section-2">二、功能分区统计</h1>
+<p>按 125 个器件的电路作用归类，统计由 summarize_data.py 按「功能分区」分组 count 得出。</p>
+<table>
+<caption>表 2　功能分区器件数量分布</caption>
+<thead><tr>
+<th>功能分区</th>
+<th>数量</th>
+<th>功能分区</th>
+<th>数量</th>
+</tr></thead><tbody>
+<tr>
+<td>6V 升压</td>
+<td>22</td>
+<td>摄像头电源</td>
+<td>16</td>
+</tr>
+<tr>
+<td>主控与无线</td>
+<td>12</td>
+<td>电源转换</td>
+<td>11</td>
+</tr>
+<tr>
+<td>灯带与状态灯</td>
+<td>10</td>
+<td>舵机驱动</td>
+<td>8</td>
+</tr>
+<tr>
+<td>充电管理</td>
+<td>7</td>
+<td>姿态传感</td>
+<td>5</td>
+</tr>
+<tr>
+<td>USB 转串口</td>
+<td>5</td>
+<td>电源与开关</td>
+<td>5</td>
+</tr>
+<tr>
+<td>信号隔离</td>
+<td>5</td>
+<td>电流检测</td>
+<td>4</td>
+</tr>
+<tr>
+<td>接口</td>
+<td>4</td>
+<td>舵机接口</td>
+<td>4</td>
+</tr>
+<tr>
+<td>电池检测</td>
+<td>3</td>
+<td>遥控接口</td>
+<td>3</td>
+</tr>
+<tr>
+<td>摄像头接口</td>
+<td>1</td>
+<td>合计</td>
+<td>125</td>
+</tr>
+</tbody></table>
+<p>完整明细见下一节横向附表。</p>
+</section>
+<section role="appendix" data-orientation="landscape">
+<h1 id="section-3">三、125 器件详细明细表</h1>
+<p>中心坐标原点为板左下角，板框 30 × 80 mm；数据来源为最终 BOM、Pick&Place 与 Protel2 网表合并生成的 component_master_utf8.csv。</p>
+<table>
+<caption>表 3　Biomimetic_Butterfly v7 全部 125 个元器件明细</caption>
+<thead><tr>
+<th style="width:1.2cm">序号</th>
+<th style="width:1.3cm">位号</th>
+<th style="width:2.0cm">功能分区</th>
+<th style="width:3.2cm">器件/型号</th>
+<th style="width:1.4cm">参数/值</th>
+<th style="width:2.6cm">封装</th>
+<th style="width:1.8cm">贴装层</th>
+<th style="width:1.4cm">X(mm)</th>
+<th style="width:1.4cm">Y(mm)</th>
+<th style="width:1.2cm">旋转(°)</th>
+<th style="width:1.7cm">立创料号</th>
+<th style="width:3.0cm">主要网络</th>
+<th style="width:4.0cm">电路作用</th>
+</tr></thead><tbody>
+<tr>
+<td>1</td>
+<td>C1</td>
+<td>6V 升压</td>
+<td>CL05A106MP5NUNC</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>7.112</td>
+<td>7.417</td>
+<td>0</td>
+<td>C315248</td>
+<td>GND, V6</td>
+<td>10µF/10V（CL05A106MP5NUNC），V6 输出去耦</td>
+</tr>
+<tr>
+<td>2</td>
+<td>C2</td>
+<td>6V 升压</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>9.144</td>
+<td>5.588</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, V6</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>3</td>
+<td>C3</td>
+<td>电源转换</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>7.62</td>
+<td>12.7</td>
+<td>0</td>
+<td>C1525</td>
+<td>BUCK_BS, BUCK_SW</td>
+<td>100nF，MT2492 BUCK 自举/开关去耦</td>
+</tr>
+<tr>
+<td>4</td>
+<td>C4</td>
+<td>电源转换</td>
+<td>CL05A106MQ5NUNZ</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>10.16</td>
+<td>12.7</td>
+<td>0</td>
+<td>C2839440</td>
+<td>5V, GND</td>
+<td>0402 5V/VBUS 去耦滤波</td>
+</tr>
+<tr>
+<td>5</td>
+<td>C5</td>
+<td>电源转换</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>12.7</td>
+<td>12.7</td>
+<td>0</td>
+<td>C1525</td>
+<td>5V, GND</td>
+<td>0402 5V/VBUS 去耦滤波</td>
+</tr>
+<tr>
+<td>6</td>
+<td>C6</td>
+<td>主控与无线</td>
+<td>CL05A106MQ5NUNZ</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>5.08</td>
+<td>66.04</td>
+<td>0</td>
+<td>C2839440</td>
+<td>3V3, GND</td>
+<td>0402 3.3V 去耦/滤波电容</td>
+</tr>
+<tr>
+<td>7</td>
+<td>C7</td>
+<td>主控与无线</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>10.16</td>
+<td>66.04</td>
+<td>0</td>
+<td>C1525</td>
+<td>3V3, GND</td>
+<td>0402 3.3V 去耦/滤波电容</td>
+</tr>
+<tr>
+<td>8</td>
+<td>C8</td>
+<td>主控与无线</td>
+<td>CL05A105KA5NQNC</td>
+<td>1uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>7.62</td>
+<td>66.04</td>
+<td>0</td>
+<td>C52923</td>
+<td>3V3, GND</td>
+<td>0402 3.3V 去耦/滤波电容</td>
+</tr>
+<tr>
+<td>9</td>
+<td>C9</td>
+<td>主控与无线</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>12.7</td>
+<td>66.04</td>
+<td>0</td>
+<td>C1525</td>
+<td>3V3, GND</td>
+<td>0402 3.3V 去耦/滤波电容</td>
+</tr>
+<tr>
+<td>10</td>
+<td>C10</td>
+<td>6V 升压</td>
+<td>CL05A106MP5NUNC</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>顶层 Top</td>
+<td>15.611</td>
+<td>23.571</td>
+<td>180</td>
+<td>C315248</td>
+<td>GND, VBAT_SW</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>11</td>
+<td>C11</td>
+<td>主控与无线</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>14.859</td>
+<td>66.04</td>
+<td>0</td>
+<td>C1525</td>
+<td>3V3, GND</td>
+<td>0402 3.3V 去耦/滤波电容</td>
+</tr>
+<tr>
+<td>12</td>
+<td>C12</td>
+<td>6V 升压</td>
+<td>CL05A106MP5NUNC</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>顶层 Top</td>
+<td>17.526</td>
+<td>23.571</td>
+<td>0</td>
+<td>C315248</td>
+<td>GND, VBAT_SW</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>13</td>
+<td>C13</td>
+<td>6V 升压</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>顶层 Top</td>
+<td>21.59</td>
+<td>21.209</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, VBAT_SW</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>14</td>
+<td>C14</td>
+<td>姿态传感</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>13.716</td>
+<td>40.64</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, IMU_REGOUT</td>
+<td>100nF，MPU6050 IMU_REGOUT 去耦</td>
+</tr>
+<tr>
+<td>15</td>
+<td>C15</td>
+<td>电池检测</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>15.748</td>
+<td>40.64</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, VBAT_ADC</td>
+<td>100nF，VBAT_ADC 滤波</td>
+</tr>
+<tr>
+<td>16</td>
+<td>C16</td>
+<td>主控与无线</td>
+<td>CL05A105KA5NQNC</td>
+<td>1uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>12.7</td>
+<td>58.166</td>
+<td>0</td>
+<td>C52923</td>
+<td>EN, GND</td>
+<td>1µF，ESP32 EN 复位滤波</td>
+</tr>
+<tr>
+<td>17</td>
+<td>C17</td>
+<td>6V 升压</td>
+<td>CL05A225MP5NSNC</td>
+<td>2.2uF</td>
+<td>C0402</td>
+<td>顶层 Top</td>
+<td>21.59</td>
+<td>19.939</td>
+<td>0</td>
+<td>C444845</td>
+<td>BOOST_VCC, GND</td>
+<td>2.2µF，TPS61088 BOOST_VCC 去耦</td>
+</tr>
+<tr>
+<td>18</td>
+<td>C18</td>
+<td>USB 转串口</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>9.398</td>
+<td>48.26</td>
+<td>0</td>
+<td>C1525</td>
+<td>CH_V3, GND</td>
+<td>100nF，CH9102X CH_V3 去耦</td>
+</tr>
+<tr>
+<td>19</td>
+<td>C19</td>
+<td>电源转换</td>
+<td>CL05A106MQ5NUNZ</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>15.24</td>
+<td>12.7</td>
+<td>0</td>
+<td>C2839440</td>
+<td>GND, VBUS</td>
+<td>0402 5V/VBUS 去耦滤波</td>
+</tr>
+<tr>
+<td>20</td>
+<td>C20</td>
+<td>姿态传感</td>
+<td>CL05B222KB5NNNC</td>
+<td>2.2nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>17.78</td>
+<td>40.64</td>
+<td>0</td>
+<td>C84703</td>
+<td>GND, IMU_CPOUT</td>
+<td>2.2nF，MPU6050 电荷泵 CPOUT 滤波</td>
+</tr>
+<tr>
+<td>21</td>
+<td>C29</td>
+<td>6V 升压</td>
+<td>CL05A106MP5NUNC</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>5.08</td>
+<td>5.588</td>
+<td>0</td>
+<td>C315248</td>
+<td>GND, V6</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>22</td>
+<td>C30</td>
+<td>6V 升压</td>
+<td>CL05A106MP5NUNC</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>7.112</td>
+<td>5.588</td>
+<td>0</td>
+<td>C315248</td>
+<td>GND, V6</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>23</td>
+<td>C31</td>
+<td>6V 升压</td>
+<td>CL05B473KO5NNNC</td>
+<td>47nF</td>
+<td>C0402</td>
+<td>顶层 Top</td>
+<td>15.738</td>
+<td>22.225</td>
+<td>180</td>
+<td>C307434</td>
+<td>GND, SS_NODE</td>
+<td>47nF，TPS61088 SS 软启动</td>
+</tr>
+<tr>
+<td>24</td>
+<td>C32</td>
+<td>6V 升压</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>顶层 Top</td>
+<td>17.78</td>
+<td>22.225</td>
+<td>0</td>
+<td>C1525</td>
+<td>BOOST_SW, BOOT_NODE</td>
+<td>100nF，TPS61088 BOOT-SW 自举</td>
+</tr>
+<tr>
+<td>25</td>
+<td>C33</td>
+<td>6V 升压</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>5.08</td>
+<td>7.417</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, V6</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>26</td>
+<td>C34</td>
+<td>6V 升压</td>
+<td>CL05C220JB5NNNC</td>
+<td>22pF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>9.144</td>
+<td>7.417</td>
+<td>0</td>
+<td>C70464</td>
+<td>V6, V6_FB</td>
+<td>0402 电源去耦/储能电容</td>
+</tr>
+<tr>
+<td>27</td>
+<td>C35</td>
+<td>6V 升压</td>
+<td>GCM155R71H332JA37D</td>
+<td>3.3nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>20.066</td>
+<td>9.779</td>
+<td>0</td>
+<td>C2181554</td>
+<td>COMP_MID, GND</td>
+<td>3.3nF，COMP 补偿</td>
+</tr>
+<tr>
+<td>28</td>
+<td>C36</td>
+<td>电源与开关</td>
+<td>CL05A106MP5NUNC</td>
+<td>10uF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>17.78</td>
+<td>12.7</td>
+<td>0</td>
+<td>C315248</td>
+<td>BAT_RAW, GND</td>
+<td>10µF，BAT_RAW 电池输入去耦</td>
+</tr>
+<tr>
+<td>29</td>
+<td>C37</td>
+<td>电源转换</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>20.32</td>
+<td>12.7</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, VBUS</td>
+<td>0402 5V/VBUS 去耦滤波</td>
+</tr>
+<tr>
+<td>30</td>
+<td>C38</td>
+<td>电流检测</td>
+<td>CL05B104KO5NNNC</td>
+<td>100nF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>7.112</td>
+<td>17.069</td>
+<td>0</td>
+<td>C1525</td>
+<td>GND, SERVO_CURR</td>
+<td>100nF，INA180 输出 RC 滤波</td>
+</tr>
+<tr>
+<td>31</td>
+<td>C39</td>
+<td>6V 升压</td>
+<td>CL05C470JB5NNNC</td>
+<td>47pF</td>
+<td>C0402</td>
+<td>底层 Bottom</td>
+<td>17.78</td>
+<td>8.128</td>
+<td>0</td>
+<td>C84706</td>
+<td>COMP_PIN, GND</td>
+<td>47pF，COMP 高频补偿</td>
+</tr>
+<tr>
+<td>32</td>
+<td>C40</td>
+<td>摄像头电源</td>
+<td>CGA0603X5R106K160JT</td>
+<td>10uF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>24.511</td>
+<td>69.088</td>
+<td>0</td>
+<td>C6119834</td>
+<td>CAM_VIN, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>33</td>
+<td>C41</td>
+<td>摄像头电源</td>
+<td>CC0603X7R50V104KN</td>
+<td>100nF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>28.067</td>
+<td>69.088</td>
+<td>0</td>
+<td>C53084449</td>
+<td>CAM_VIN, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>34</td>
+<td>C42</td>
+<td>摄像头电源</td>
+<td>CGA0603X5R106K160JT</td>
+<td>10uF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>24.511</td>
+<td>65.278</td>
+<td>0</td>
+<td>C6119834</td>
+<td>CAM_AVDD, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>35</td>
+<td>C43</td>
+<td>摄像头电源</td>
+<td>CC0603X7R50V104KN</td>
+<td>100nF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>27.94</td>
+<td>65.278</td>
+<td>0</td>
+<td>C53084449</td>
+<td>CAM_AVDD, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>36</td>
+<td>C44</td>
+<td>摄像头电源</td>
+<td>CGA0603X5R106K160JT</td>
+<td>10uF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>16.764</td>
+<td>72.517</td>
+<td>0</td>
+<td>C6119834</td>
+<td>CAM_VIN, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>37</td>
+<td>C45</td>
+<td>摄像头电源</td>
+<td>CC0603X7R50V104KN</td>
+<td>100nF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>20.574</td>
+<td>72.517</td>
+<td>0</td>
+<td>C53084449</td>
+<td>CAM_VIN, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>38</td>
+<td>C46</td>
+<td>摄像头电源</td>
+<td>CGA0603X5R106K160JT</td>
+<td>10uF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>24.511</td>
+<td>61.976</td>
+<td>0</td>
+<td>C6119834</td>
+<td>CAM_DVDD, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>39</td>
+<td>C47</td>
+<td>摄像头电源</td>
+<td>CC0603X7R50V104KN</td>
+<td>100nF</td>
+<td>C0603</td>
+<td>底层 Bottom</td>
+<td>27.94</td>
+<td>61.976</td>
+<td>0</td>
+<td>C53084449</td>
+<td>CAM_DVDD, GND</td>
+<td>0603 去耦/滤波电容（2.8V 与 1.2V 轨）</td>
+</tr>
+<tr>
+<td>40</td>
+<td>D1</td>
+<td>充电管理</td>
+<td>SS34</td>
+<td>SS34</td>
+<td>SMA_L4.3-W2.6-LS5.0-RD</td>
+<td>顶层 Top</td>
+<td>7.112</td>
+<td>20.066</td>
+<td>0</td>
+<td>C9900023345</td>
+<td>5V, VBUS</td>
+<td>SS34 肖特基二极管，USB/电池路径防倒灌</td>
+</tr>
+<tr>
+<td>41</td>
+<td>D2</td>
+<td>USB 转串口</td>
+<td>BZT52C3V3</td>
+<td>BZT52C3V3</td>
+<td>SOD-123_L2.7-W1.6-LS3.7-RD-1</td>
+<td>顶层 Top</td>
+<td>14.224</td>
+<td>29.972</td>
+<td>0</td>
+<td>C2891770</td>
+<td>GND, IBUS_RX</td>
+<td>BZT52C3V3 3.3V 稳压管，iBUS 输入钳位保护</td>
+</tr>
+<tr>
+<td>42</td>
+<td>J7</td>
+<td>灯带与状态灯</td>
+<td>GH1.25-2P卧贴</td>
+<td>GH1.25-2P卧贴</td>
+<td>CONN-SMD_2P-P1.25_GH1.25-2P</td>
+<td>顶层 Top</td>
+<td>25.908</td>
+<td>26.67</td>
+<td>0</td>
+<td>C9900014668</td>
+<td>5V, GND, LED_A</td>
+<td>GH1.25-2P，灯带 A（5V / LED_A 低边 PWM）</td>
+</tr>
+<tr>
+<td>43</td>
+<td>J8</td>
+<td>灯带与状态灯</td>
+<td>GH1.25-2P卧贴</td>
+<td>GH1.25-2P卧贴</td>
+<td>CONN-SMD_2P-P1.25_GH1.25-2P</td>
+<td>顶层 Top</td>
+<td>25.908</td>
+<td>19.05</td>
+<td>180</td>
+<td>C9900014668</td>
+<td>5V, GND, LED_B</td>
+<td>GH1.25-2P，灯带 B（5V / LED_B 低边 PWM）</td>
+</tr>
+<tr>
+<td>44</td>
+<td>J9</td>
+<td>摄像头接口</td>
+<td>FPC连接器/FPC插座0.5mm间距24P翻盖式下接</td>
+<td>FPC连接器/FPC插座0.5mm间距24P翻盖式下接</td>
+<td>FPC-SMD_24P-P0.50_AFC30-S24FCC-00_C9900001311</td>
+<td>顶层 Top</td>
+<td>27.051</td>
+<td>68.58</td>
+<td>90</td>
+<td>C9900013443</td>
+<td>CAM_AVDD, CAM_D0, CAM_D1, CAM_D2, CAM_D3, CAM_D4, CAM_D5, CAM_D6</td>
+<td>24P 0.5mm FPC 翻盖下接座，OV3660 DVP 摄像头</td>
+</tr>
+<tr>
+<td>45</td>
+<td>L1</td>
+<td>电源转换</td>
+<td>SPH252012H4R7MT</td>
+<td>4.7uH</td>
+<td>IND-SMD_L2.5-W2.5</td>
+<td>顶层 Top</td>
+<td>7.62</td>
+<td>25.4</td>
+<td>0</td>
+<td>C98380</td>
+<td>5V, BUCK_SW</td>
+<td>4.7µH 功率电感，U4 降压储能</td>
+</tr>
+<tr>
+<td>46</td>
+<td>L2</td>
+<td>6V 升压</td>
+<td>MWSA1004-1R0MT</td>
+<td>1uH</td>
+<td>IND-SMD_L11.5-W10.5_MWSA1004</td>
+<td>底层 Bottom</td>
+<td>15.875</td>
+<td>20.574</td>
+<td>180</td>
+<td>C151871</td>
+<td>BOOST_SW, VBAT_SW</td>
+<td>1µH 功率电感 MWSA1004，TPS61088 储能；本体 11.5×10.5×4.0mm</td>
+</tr>
+<tr>
+<td>47</td>
+<td>LED1</td>
+<td>灯带与状态灯</td>
+<td>KT-0603G</td>
+<td>KT-0603G</td>
+<td>LED0603-RD</td>
+<td>顶层 Top</td>
+<td>2.413</td>
+<td>62.23</td>
+<td>0</td>
+<td>C12624</td>
+<td>GND, LED_STAT_A</td>
+<td>状态指示灯（LED_STAT_A，与灯带解耦）</td>
+</tr>
+<tr>
+<td>48</td>
+<td>LED2</td>
+<td>充电管理</td>
+<td>KT-0603R</td>
+<td>KT-0603R</td>
+<td>LED0603-RD</td>
+<td>顶层 Top</td>
+<td>2.54</td>
+<td>65.405</td>
+<td>0</td>
+<td>C2286</td>
+<td>CHRG_LED_A, CHRG_LED_K</td>
+<td>充电指示 LED（CHRG_LED_A）</td>
+</tr>
+<tr>
+<td>49</td>
+<td>LED3</td>
+<td>充电管理</td>
+<td>KT-0603G</td>
+<td>KT-0603G</td>
+<td>LED0603-RD</td>
+<td>顶层 Top</td>
+<td>2.413</td>
+<td>69.088</td>
+<td>0</td>
+<td>C12624</td>
+<td>STBY_LED_A, STBY_LED_K</td>
+<td>待机/充满指示 LED（STBY_LED_A）</td>
+</tr>
+<tr>
+<td>50</td>
+<td>Q1</td>
+<td>电源与开关</td>
+<td>AOD4185</td>
+<td>AOD4185</td>
+<td>TO-252-2_L6.6-W6.1-P4.57-LS10.1-BL</td>
+<td>顶层 Top</td>
+<td>8.763</td>
+<td>51.054</td>
+<td>0</td>
+<td>C9900017062</td>
+<td>BAT_RAW, GND, VBAT</td>
+<td>AOD4185 P-MOS，电池输入防反接</td>
+</tr>
+<tr>
+<td>51</td>
+<td>Q2</td>
+<td>主控与无线</td>
+<td>SS8050</td>
+<td>SS8050_C2931717</td>
+<td>SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR</td>
+<td>顶层 Top</td>
+<td>7.874</td>
+<td>14.351</td>
+<td>0</td>
+<td>C2931717</td>
+<td>CH_DTR, EN, Q2_B</td>
+<td>SS8050，自动下载/复位控制电路</td>
+</tr>
+<tr>
+<td>52</td>
+<td>Q3</td>
+<td>主控与无线</td>
+<td>SS8050</td>
+<td>SS8050_C2931717</td>
+<td>SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR</td>
+<td>顶层 Top</td>
+<td>22.352</td>
+<td>5.842</td>
+<td>0</td>
+<td>C2931717</td>
+<td>BOOT0, CH_RTS, Q3_B</td>
+<td>SS8050，自动下载/复位控制电路</td>
+</tr>
+<tr>
+<td>53</td>
+<td>Q4</td>
+<td>舵机驱动</td>
+<td>AOD4185</td>
+<td>AOD4185</td>
+<td>TO-252-2_L6.6-W6.1-P4.57-LS10.1-BL</td>
+<td>顶层 Top</td>
+<td>8.763</td>
+<td>37.592</td>
+<td>0</td>
+<td>C9900017062</td>
+<td>SERVO_EN_G, V6, VSERVO_RAW</td>
+<td>AOD4185 P-MOS，V6→VSERVO_RAW 舵机高边总开关（GPIO16）</td>
+</tr>
+<tr>
+<td>54</td>
+<td>Q5</td>
+<td>舵机驱动</td>
+<td>SS8050</td>
+<td>SS8050_C2931717</td>
+<td>SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR</td>
+<td>顶层 Top</td>
+<td>6.35</td>
+<td>29.972</td>
+<td>0</td>
+<td>C2931717</td>
+<td>GND, Q5_B, SERVO_EN_G</td>
+<td>SS8050，驱动 Q4 栅极</td>
+</tr>
+<tr>
+<td>55</td>
+<td>Q6</td>
+<td>灯带与状态灯</td>
+<td>AO3400-SOT23</td>
+<td>AO3400-SOT23</td>
+<td>SOT-23_L2.9-W1.3-P1.90-LS2.4-BR</td>
+<td>底层 Bottom</td>
+<td>24.13</td>
+<td>27.432</td>
+<td>0</td>
+<td>C332101</td>
+<td>GND, LED1_G, LED_A</td>
+<td>AO3400 N-MOS，J7 灯带低边 PWM（GPIO13）</td>
+</tr>
+<tr>
+<td>56</td>
+<td>Q7</td>
+<td>灯带与状态灯</td>
+<td>AO3400-SOT23</td>
+<td>AO3400-SOT23</td>
+<td>SOT-23_L2.9-W1.3-P1.90-LS2.4-BR</td>
+<td>底层 Bottom</td>
+<td>24.13</td>
+<td>32.004</td>
+<td>0</td>
+<td>C332101</td>
+<td>GND, LED2_G, LED_B</td>
+<td>AO3400 N-MOS，J8 灯带低边 PWM（GPIO14）</td>
+</tr>
+<tr>
+<td>57</td>
+<td>Q10</td>
+<td>电源与开关</td>
+<td>AO4407A</td>
+<td>AO4407A</td>
+<td>SOP-8_L4.9-W3.9-P1.27-LS6.0-BL</td>
+<td>顶层 Top</td>
+<td>23.114</td>
+<td>43.688</td>
+<td>0</td>
+<td>C3019374</td>
+<td>Q8_G, VBAT, VBAT_SW</td>
+<td>AO4407A P-MOS，SW2 控制的整机高边负载开关</td>
+</tr>
+<tr>
+<td>58</td>
+<td>Q11</td>
+<td>摄像头电源</td>
+<td>AO3401A</td>
+<td>AO3401A</td>
+<td>SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR</td>
+<td>底层 Bottom</td>
+<td>24.765</td>
+<td>72.517</td>
+<td>0</td>
+<td>C5122001</td>
+<td>3V3, CAM_PMOS_G, CAM_VIN</td>
+<td>AO3401A P-MOS，CAM_PWR(GPIO19) 高边开关</td>
+</tr>
+<tr>
+<td>59</td>
+<td>Q12</td>
+<td>摄像头电源</td>
+<td>SS8050-SOT-23</td>
+<td>SS8050-SOT-23</td>
+<td>SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR</td>
+<td>底层 Bottom</td>
+<td>23.622</td>
+<td>76.073</td>
+<td>0</td>
+<td>C50229520</td>
+<td>CAM_NPN_B, CAM_PMOS_G, GND</td>
+<td>SS8050，驱动 Q11 栅极</td>
+</tr>
+<tr>
+<td>60</td>
+<td>R1</td>
+<td>电源转换</td>
+<td>0402WGF7322TCE</td>
+<td>73.2kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>22.86</td>
+<td>11.176</td>
+<td>0</td>
+<td>C26986</td>
+<td>5V, BUCK_FB</td>
+<td>73.2kΩ，BUCK_FB 反馈分压上臂</td>
+</tr>
+<tr>
+<td>61</td>
+<td>R2</td>
+<td>电源转换</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>5.08</td>
+<td>12.7</td>
+<td>0</td>
+<td>C25744</td>
+<td>BUCK_FB, GND</td>
+<td>10kΩ，BUCK_FB 反馈分压下臂</td>
+</tr>
+<tr>
+<td>62</td>
+<td>R3</td>
+<td>主控与无线</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>10.414</td>
+<td>50.089</td>
+<td>0</td>
+<td>C25744</td>
+<td>3V3, EN</td>
+<td>10kΩ，EN 复位上拉</td>
+</tr>
+<tr>
+<td>63</td>
+<td>R4</td>
+<td>主控与无线</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>12.573</td>
+<td>50.089</td>
+<td>0</td>
+<td>C25744</td>
+<td>3V3, BOOT0</td>
+<td>10kΩ，BOOT0 上拉</td>
+</tr>
+<tr>
+<td>64</td>
+<td>R5</td>
+<td>USB 转串口</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>14.605</td>
+<td>48.26</td>
+<td>0</td>
+<td>C25744</td>
+<td>CH_RTS, Q2_B</td>
+<td>10kΩ，自动下载 CH_RTS/Q2_B 偏置</td>
+</tr>
+<tr>
+<td>65</td>
+<td>R6</td>
+<td>USB 转串口</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>16.764</td>
+<td>48.26</td>
+<td>0</td>
+<td>C25744</td>
+<td>CH_DTR, Q3_B</td>
+<td>10kΩ，自动下载 CH_DTR/Q3_B 偏置</td>
+</tr>
+<tr>
+<td>66</td>
+<td>R7</td>
+<td>姿态传感</td>
+<td>0402WGF4701TCE</td>
+<td>4.7kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>13.716</td>
+<td>42.469</td>
+<td>0</td>
+<td>C25900</td>
+<td>3V3, I2C_SDA</td>
+<td>4.7kΩ，I2C_SDA 上拉</td>
+</tr>
+<tr>
+<td>67</td>
+<td>R8</td>
+<td>姿态传感</td>
+<td>0402WGF4701TCE</td>
+<td>4.7kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>15.748</td>
+<td>42.469</td>
+<td>0</td>
+<td>C25900</td>
+<td>3V3, I2C_SCL</td>
+<td>4.7kΩ，I2C_SCL 上拉</td>
+</tr>
+<tr>
+<td>68</td>
+<td>R9</td>
+<td>电池检测</td>
+<td>0402WGF1003TCE</td>
+<td>100kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>6.35</td>
+<td>67.869</td>
+<td>0</td>
+<td>C25741</td>
+<td>VBAT, VBAT_ADC</td>
+<td>100kΩ，VBAT→VBAT_ADC 分压上臂</td>
+</tr>
+<tr>
+<td>69</td>
+<td>R10</td>
+<td>电池检测</td>
+<td>0402WGF1003TCE</td>
+<td>100kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>8.89</td>
+<td>67.869</td>
+<td>0</td>
+<td>C25741</td>
+<td>GND, VBAT_ADC</td>
+<td>100kΩ，VBAT_ADC→GND 分压下臂（分压比 2.0）</td>
+</tr>
+<tr>
+<td>70</td>
+<td>R11</td>
+<td>灯带与状态灯</td>
+<td>0402WGF1001TCE</td>
+<td>1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>18.796</td>
+<td>48.26</td>
+<td>0</td>
+<td>C11702</td>
+<td>LED_STAT, LED_STAT_A</td>
+<td>1kΩ，状态灯 LED_STAT 限流</td>
+</tr>
+<tr>
+<td>71</td>
+<td>R12</td>
+<td>遥控接口</td>
+<td>0402WGF1001TCE</td>
+<td>1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>14.732</td>
+<td>50.089</td>
+<td>0</td>
+<td>C11702</td>
+<td>IBUS_RX, IBUS_SIG</td>
+<td>1kΩ，iBUS 输入串阻</td>
+</tr>
+<tr>
+<td>72</td>
+<td>R13</td>
+<td>遥控接口</td>
+<td>0402WGF1003TCE</td>
+<td>100kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>16.764</td>
+<td>50.089</td>
+<td>0</td>
+<td>C25741</td>
+<td>GND, IBUS_RX</td>
+<td>100kΩ，iBUS 输入下拉</td>
+</tr>
+<tr>
+<td>73</td>
+<td>R14</td>
+<td>接口</td>
+<td>0402WGF5101TCE</td>
+<td>5.1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>22.86</td>
+<td>15.24</td>
+<td>0</td>
+<td>C25905</td>
+<td>GND, USB_CC1</td>
+<td>5.1kΩ，Type-C CC 下拉</td>
+</tr>
+<tr>
+<td>74</td>
+<td>R15</td>
+<td>接口</td>
+<td>0402WGF5101TCE</td>
+<td>5.1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>25.019</td>
+<td>15.24</td>
+<td>0</td>
+<td>C25905</td>
+<td>GND, USB_CC2</td>
+<td>5.1kΩ，Type-C CC 下拉</td>
+</tr>
+<tr>
+<td>75</td>
+<td>R16</td>
+<td>电源转换</td>
+<td>0402WGF1003TCE</td>
+<td>100kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>20.32</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25741</td>
+<td>BUCK_EN, V6</td>
+<td>100kΩ，BUCK_EN 使能上拉</td>
+</tr>
+<tr>
+<td>76</td>
+<td>R17</td>
+<td>信号隔离</td>
+<td>0402WGF3300TCE</td>
+<td>330Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>19.177</td>
+<td>33.02</td>
+<td>0</td>
+<td>C25104</td>
+<td>OPTO_LED1, SERVO1_PWM</td>
+<td>330Ω，TLP281-4 光耦 LED 限流</td>
+</tr>
+<tr>
+<td>77</td>
+<td>R18</td>
+<td>信号隔离</td>
+<td>0402WGF3300TCE</td>
+<td>330Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>21.336</td>
+<td>33.02</td>
+<td>0</td>
+<td>C25104</td>
+<td>OPTO_LED2, SERVO2_PWM</td>
+<td>330Ω，TLP281-4 光耦 LED 限流</td>
+</tr>
+<tr>
+<td>78</td>
+<td>R19</td>
+<td>信号隔离</td>
+<td>0402WGF3300TCE</td>
+<td>330Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>23.368</td>
+<td>34.849</td>
+<td>0</td>
+<td>C25104</td>
+<td>OPTO_LED3, SERVO3_PWM</td>
+<td>330Ω，TLP281-4 光耦 LED 限流</td>
+</tr>
+<tr>
+<td>79</td>
+<td>R20</td>
+<td>信号隔离</td>
+<td>0402WGF3300TCE</td>
+<td>330Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>19.304</td>
+<td>34.849</td>
+<td>0</td>
+<td>C25104</td>
+<td>OPTO_LED4, SERVO4_PWM</td>
+<td>330Ω，TLP281-4 光耦 LED 限流</td>
+</tr>
+<tr>
+<td>80</td>
+<td>R21</td>
+<td>舵机驱动</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>21.209</td>
+<td>43.18</td>
+<td>0</td>
+<td>C25744</td>
+<td>GND, SERVO1</td>
+<td>舵机使能/光耦与驱动偏置电阻</td>
+</tr>
+<tr>
+<td>81</td>
+<td>R22</td>
+<td>舵机驱动</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>23.368</td>
+<td>43.18</td>
+<td>0</td>
+<td>C25744</td>
+<td>GND, SERVO2</td>
+<td>舵机使能/光耦与驱动偏置电阻</td>
+</tr>
+<tr>
+<td>82</td>
+<td>R23</td>
+<td>舵机驱动</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>21.209</td>
+<td>45.136</td>
+<td>0</td>
+<td>C25744</td>
+<td>GND, SERVO3</td>
+<td>舵机使能/光耦与驱动偏置电阻</td>
+</tr>
+<tr>
+<td>83</td>
+<td>R24</td>
+<td>舵机驱动</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>23.368</td>
+<td>45.136</td>
+<td>0</td>
+<td>C25744</td>
+<td>GND, SERVO4</td>
+<td>舵机使能/光耦与驱动偏置电阻</td>
+</tr>
+<tr>
+<td>84</td>
+<td>R25</td>
+<td>舵机驱动</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>3.81</td>
+<td>27.432</td>
+<td>0</td>
+<td>C25744</td>
+<td>SERVO_EN_G, V6</td>
+<td>舵机使能/光耦与驱动偏置电阻</td>
+</tr>
+<tr>
+<td>85</td>
+<td>R26</td>
+<td>舵机驱动</td>
+<td>0402WGF1001TCE</td>
+<td>1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>8.382</td>
+<td>27.432</td>
+<td>0</td>
+<td>C11702</td>
+<td>Q5_B, SERVO_EN</td>
+<td>舵机使能/光耦与驱动偏置电阻</td>
+</tr>
+<tr>
+<td>86</td>
+<td>R27</td>
+<td>灯带与状态灯</td>
+<td>0402WGF1000TCE</td>
+<td>100Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>23.622</td>
+<td>22.098</td>
+<td>0</td>
+<td>C25076</td>
+<td>LED1_G, LED1_PWM</td>
+<td>灯带 MOS 栅极串阻/下拉</td>
+</tr>
+<tr>
+<td>87</td>
+<td>R28</td>
+<td>灯带与状态灯</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>25.781</td>
+<td>22.098</td>
+<td>0</td>
+<td>C25744</td>
+<td>GND, LED1_G</td>
+<td>灯带 MOS 栅极串阻/下拉</td>
+</tr>
+<tr>
+<td>88</td>
+<td>R29</td>
+<td>灯带与状态灯</td>
+<td>0402WGF1000TCE</td>
+<td>100Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>23.622</td>
+<td>23.927</td>
+<td>0</td>
+<td>C25076</td>
+<td>LED2_G, LED2_PWM</td>
+<td>灯带 MOS 栅极串阻/下拉</td>
+</tr>
+<tr>
+<td>89</td>
+<td>R30</td>
+<td>灯带与状态灯</td>
+<td>0402WGF1002TCE</td>
+<td>10kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>25.781</td>
+<td>23.927</td>
+<td>0</td>
+<td>C25744</td>
+<td>GND, LED2_G</td>
+<td>灯带 MOS 栅极串阻/下拉</td>
+</tr>
+<tr>
+<td>90</td>
+<td>R33</td>
+<td>充电管理</td>
+<td>0402WGF2001TCE</td>
+<td>2kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>22.86</td>
+<td>12.7</td>
+<td>0</td>
+<td>C4109</td>
+<td>CHG_PROG, GND</td>
+<td>2kΩ，设置充电电流</td>
+</tr>
+<tr>
+<td>91</td>
+<td>R36</td>
+<td>6V 升压</td>
+<td>0402WGF3303TCE</td>
+<td>330kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>5.08</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25778</td>
+<td>BOOST_SW, FSW_NODE</td>
+<td>TPS61088 反馈/补偿/限流网络</td>
+</tr>
+<tr>
+<td>92</td>
+<td>R37</td>
+<td>6V 升压</td>
+<td>0402WGF1503TCE</td>
+<td>150kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>7.62</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25755</td>
+<td>GND, ILIM_NODE</td>
+<td>TPS61088 反馈/补偿/限流网络</td>
+</tr>
+<tr>
+<td>93</td>
+<td>R38</td>
+<td>6V 升压</td>
+<td>0402WGF2203TCE</td>
+<td>220kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>10.16</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25767</td>
+<td>FB_MID, V6</td>
+<td>TPS61088 反馈/补偿/限流网络</td>
+</tr>
+<tr>
+<td>94</td>
+<td>R39</td>
+<td>6V 升压</td>
+<td>0402WGF3301TCE</td>
+<td>3.3kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>12.446</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25890</td>
+<td>FB_MID, V6_FB</td>
+<td>TPS61088 反馈/补偿/限流网络</td>
+</tr>
+<tr>
+<td>95</td>
+<td>R40</td>
+<td>6V 升压</td>
+<td>0402WGF5602TCE</td>
+<td>56kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>14.986</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25796</td>
+<td>GND, V6_FB</td>
+<td>TPS61088 反馈/补偿/限流网络</td>
+</tr>
+<tr>
+<td>96</td>
+<td>R41</td>
+<td>6V 升压</td>
+<td>0402WGF2002TCE</td>
+<td>20kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>17.78</td>
+<td>11.176</td>
+<td>0</td>
+<td>C25765</td>
+<td>COMP_MID, COMP_PIN</td>
+<td>TPS61088 反馈/补偿/限流网络</td>
+</tr>
+<tr>
+<td>97</td>
+<td>R42</td>
+<td>电流检测</td>
+<td>0402WGF1000TCE</td>
+<td>100Ω</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>4.826</td>
+<td>17.069</td>
+<td>0</td>
+<td>C25076</td>
+<td>SERVO_CURR, SERVO_CURR_RAW</td>
+<td>100Ω，INA180 输出 RC 滤波</td>
+</tr>
+<tr>
+<td>98</td>
+<td>R43</td>
+<td>电源与开关</td>
+<td>0402WGF1003TCE</td>
+<td>100kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>21.336</td>
+<td>46.99</td>
+<td>0</td>
+<td>C25741</td>
+<td>Q8_G, VBAT</td>
+<td>100kΩ，Q8_G 总开关栅极上拉（默认关断）</td>
+</tr>
+<tr>
+<td>99</td>
+<td>R44</td>
+<td>充电管理</td>
+<td>0402WGF1001TCE</td>
+<td>1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>4.826</td>
+<td>15.24</td>
+<td>0</td>
+<td>C11702</td>
+<td>CHRG_LED_A, VBUS</td>
+<td>1kΩ，CHRG_LED_A 充电指示限流</td>
+</tr>
+<tr>
+<td>100</td>
+<td>R45</td>
+<td>充电管理</td>
+<td>0402WGF1001TCE</td>
+<td>1kΩ</td>
+<td>R0402</td>
+<td>底层 Bottom</td>
+<td>7.112</td>
+<td>15.24</td>
+<td>0</td>
+<td>C11702</td>
+<td>STBY_LED_A, VBUS</td>
+<td>1kΩ，STBY_LED_A 待机指示限流</td>
+</tr>
+<tr>
+<td>101</td>
+<td>R46</td>
+<td>电流检测</td>
+<td>HoYLR2512-2W-10mR-1%</td>
+<td>10mΩ</td>
+<td>R2512</td>
+<td>顶层 Top</td>
+<td>25.527</td>
+<td>13.081</td>
+<td>0</td>
+<td>C5375420</td>
+<td>VSERVO, VSERVO_RAW</td>
+<td>10mΩ 2W 2512 采样电阻，舵机总电流检测</td>
+</tr>
+<tr>
+<td>102</td>
+<td>R47</td>
+<td>摄像头电源</td>
+<td>0603 ±1% 10K</td>
+<td>10kΩ</td>
+<td>R0603</td>
+<td>底层 Bottom</td>
+<td>27.813</td>
+<td>72.517</td>
+<td>0</td>
+<td>C2889366</td>
+<td>3V3, CAM_PMOS_G</td>
+<td>摄像头 PWDN/RESET/偏置电阻</td>
+</tr>
+<tr>
+<td>103</td>
+<td>R48</td>
+<td>摄像头电源</td>
+<td>RMC06031K1%N</td>
+<td>1kΩ</td>
+<td>R0603</td>
+<td>底层 Bottom</td>
+<td>27.686</td>
+<td>76.073</td>
+<td>0</td>
+<td>C269704</td>
+<td>CAM_NPN_B, CAM_PWR</td>
+<td>摄像头 PWDN/RESET/偏置电阻</td>
+</tr>
+<tr>
+<td>104</td>
+<td>R49</td>
+<td>摄像头电源</td>
+<td>0603 ±1% 10K</td>
+<td>10kΩ</td>
+<td>R0603</td>
+<td>底层 Bottom</td>
+<td>16.764</td>
+<td>61.976</td>
+<td>0</td>
+<td>C2889366</td>
+<td>CAM_PWDN, GND</td>
+<td>摄像头 PWDN/RESET/偏置电阻</td>
+</tr>
+<tr>
+<td>105</td>
+<td>R50</td>
+<td>摄像头电源</td>
+<td>0603 ±1% 10K</td>
+<td>10kΩ</td>
+<td>R0603</td>
+<td>底层 Bottom</td>
+<td>20.574</td>
+<td>61.976</td>
+<td>0</td>
+<td>C2889366</td>
+<td>CAM_AVDD, CAM_RESET</td>
+<td>摄像头 PWDN/RESET/偏置电阻</td>
+</tr>
+<tr>
+<td>106</td>
+<td>SW1</td>
+<td>主控与无线</td>
+<td>TS-1187A-A-I-B</td>
+<td>TS-1187A-A-I-B</td>
+<td>SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.7</td>
+<td>顶层 Top</td>
+<td>4.191</td>
+<td>3.81</td>
+<td>180</td>
+<td>C21262538</td>
+<td>BOOT0, GND</td>
+<td>TS-1187A BOOT 按键，配合自动下载电路 Q2/Q3</td>
+</tr>
+<tr>
+<td>107</td>
+<td>SW2</td>
+<td>电源与开关</td>
+<td>MK-12D18-G040</td>
+<td>MK-12D18-G040</td>
+<td>SW-TH_MK-12D18-G040</td>
+<td>顶层 Top</td>
+<td>27.178</td>
+<td>5.461</td>
+<td>90</td>
+<td>C963202</td>
+<td>GND, Q8_G, VBAT</td>
+<td>MK-12D18-G040 SPDT 滑动总开关，仅切换 Q10 栅极弱电信号</td>
+</tr>
+<tr>
+<td>108</td>
+<td>U1</td>
+<td>主控与无线</td>
+<td>ESP32-S3-WROOM-1</td>
+<td>ESP32-S3-WROOM-1</td>
+<td>WIRELM-SMD_ESP32-S3-WROOM-1</td>
+<td>顶层 Top</td>
+<td>14.605</td>
+<td>69.596</td>
+<td>0</td>
+<td>C9900163599</td>
+<td>3V3, BOOT0, CAM_D0, CAM_D1, CAM_D2, CAM_D3, CAM_D4, CAM_D5</td>
+<td>ESP32-S3-WROOM-1 主控，运行飞控/Web/ESP-NOW/iBUS，天线伸出板顶</td>
+</tr>
+<tr>
+<td>109</td>
+<td>U2</td>
+<td>姿态传感</td>
+<td>MPU6050</td>
+<td>MPU6050</td>
+<td>QFN-24_L4.0-W4.0-P0.50-BL</td>
+<td>顶层 Top</td>
+<td>16.764</td>
+<td>46.355</td>
+<td>0</td>
+<td>C9900042518</td>
+<td>3V3, GND, I2C_SCL, I2C_SDA, IMU_CPOUT, IMU_INT, IMU_REGOUT</td>
+<td>MPU6050 六轴 IMU，I2C 400kHz @0x68</td>
+</tr>
+<tr>
+<td>110</td>
+<td>U3</td>
+<td>USB 转串口</td>
+<td>CH9102X</td>
+<td>CH9102X</td>
+<td>QFN-28_L5.0-W5.0-P0.50-TL-EP3.5</td>
+<td>顶层 Top</td>
+<td>19.304</td>
+<td>54.102</td>
+<td>180</td>
+<td>C9900000388</td>
+<td>3V3, 5V, CH_DTR, CH_RTS, CH_V3, GND, USBD_N, USBD_P</td>
+<td>CH9102X，Type-C USB 转 UART0 调试与烧录</td>
+</tr>
+<tr>
+<td>111</td>
+<td>U4</td>
+<td>电源转换</td>
+<td>MT2492</td>
+<td>MT2492</td>
+<td>SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL_3</td>
+<td>顶层 Top</td>
+<td>13.208</td>
+<td>20.828</td>
+<td>0</td>
+<td>C89358</td>
+<td>BUCK_BS, BUCK_EN, BUCK_FB, BUCK_SW, GND, V6</td>
+<td>MT2492 降压，V6→5V，供 USB-UART/iBUS/灯带/光耦</td>
+</tr>
+<tr>
+<td>112</td>
+<td>U5</td>
+<td>电源转换</td>
+<td>ME6211C33M5G</td>
+<td>ME6211C33M5G</td>
+<td>SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR</td>
+<td>顶层 Top</td>
+<td>12.7</td>
+<td>26.162</td>
+<td>0</td>
+<td>C42754311</td>
+<td>3V3, 5V, GND</td>
+<td>ME6211C33 LDO，5V→3.3V，供 ESP32/IMU/上拉</td>
+</tr>
+<tr>
+<td>113</td>
+<td>U6</td>
+<td>接口</td>
+<td>Type-C-TOP_1</td>
+<td>Type-C-TOP_1</td>
+<td>USB-C-SMD_TYPE-C16PIN</td>
+<td>顶层 Top</td>
+<td>14.986</td>
+<td>4.445</td>
+<td>0</td>
+<td>C9900005857</td>
+<td>GND, USBD_N, USBD_P, USB_CC1, USB_CC2, VBUS</td>
+<td>Type-C 16P，5V 充电输入 + USB D± 通信，CC 5.1k 下拉</td>
+</tr>
+<tr>
+<td>114</td>
+<td>U7</td>
+<td>接口</td>
+<td>PH2.0-2P</td>
+<td>PH2.0-2P</td>
+<td>CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ</td>
+<td>顶层 Top</td>
+<td>2.413</td>
+<td>12.446</td>
+<td>90</td>
+<td>C9900095162</td>
+<td>BAT_RAW, GND</td>
+<td>PH2.0 2P 1S 电池座（BAT_RAW，红正黑负）</td>
+</tr>
+<tr>
+<td>115</td>
+<td>U8</td>
+<td>舵机接口</td>
+<td>HEAD3</td>
+<td>HEAD3</td>
+<td>HDR-TH_3P-P2.54-V-M-2</td>
+<td>顶层 Top</td>
+<td>27.813</td>
+<td>54.356</td>
+<td>90</td>
+<td>C9900010031</td>
+<td>GND, SERVO1, VSERVO</td>
+<td>3P 2.54mm 舵机排座 U8（VSERVO/GND/PWM）</td>
+</tr>
+<tr>
+<td>116</td>
+<td>U9</td>
+<td>舵机接口</td>
+<td>HEAD3</td>
+<td>HEAD3</td>
+<td>HDR-TH_3P-P2.54-V-M-2</td>
+<td>顶层 Top</td>
+<td>27.813</td>
+<td>45.339</td>
+<td>90</td>
+<td>C9900010031</td>
+<td>GND, SERVO2, VSERVO</td>
+<td>3P 2.54mm 舵机排座 U9（VSERVO/GND/PWM）</td>
+</tr>
+<tr>
+<td>117</td>
+<td>U10</td>
+<td>舵机接口</td>
+<td>HEAD3</td>
+<td>HEAD3</td>
+<td>HDR-TH_3P-P2.54-V-M-2</td>
+<td>顶层 Top</td>
+<td>2.413</td>
+<td>54.483</td>
+<td>90</td>
+<td>C9900010031</td>
+<td>GND, SERVO3, VSERVO</td>
+<td>3P 2.54mm 舵机排座 U10（VSERVO/GND/PWM）</td>
+</tr>
+<tr>
+<td>118</td>
+<td>U11</td>
+<td>舵机接口</td>
+<td>HEAD3</td>
+<td>HEAD3</td>
+<td>HDR-TH_3P-P2.54-V-M-2</td>
+<td>顶层 Top</td>
+<td>2.413</td>
+<td>45.339</td>
+<td>90</td>
+<td>C9900010031</td>
+<td>GND, SERVO4, VSERVO</td>
+<td>3P 2.54mm 舵机排座 U11（VSERVO/GND/PWM）</td>
+</tr>
+<tr>
+<td>119</td>
+<td>U12</td>
+<td>遥控接口</td>
+<td>HEAD3</td>
+<td>HEAD3</td>
+<td>HDR-TH_3P-P2.54-V-M-2</td>
+<td>顶层 Top</td>
+<td>2.413</td>
+<td>36.195</td>
+<td>90</td>
+<td>C9900010031</td>
+<td>5V, GND, IBUS_SIG</td>
+<td>3P 2.54mm iBUS 接收机接口（5V/GND/IBUS_RX）</td>
+</tr>
+<tr>
+<td>120</td>
+<td>U15</td>
+<td>6V 升压</td>
+<td>TPS61088RHLR</td>
+<td>TPS61088RHLR</td>
+<td>VQFN-20_L4.6-W3.6-P0.50-CLEAN2</td>
+<td>顶层 Top</td>
+<td>17.78</td>
+<td>18.288</td>
+<td>180</td>
+<td>C87357</td>
+<td>BOOST_SW, BOOST_VCC, BOOT_NODE, COMP_PIN, FSW_NODE, GND, ILIM_NODE, SS_NODE</td>
+<td>TPS61088RHLR 同步升压，1S→V6=6.0V 舵机电源</td>
+</tr>
+<tr>
+<td>121</td>
+<td>U16</td>
+<td>电流检测</td>
+<td>INA180A2IDBVT</td>
+<td>INA180A2IDBVT</td>
+<td>SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR</td>
+<td>顶层 Top</td>
+<td>19.304</td>
+<td>12.954</td>
+<td>0</td>
+<td>C116203</td>
+<td>3V3, GND, SERVO_CURR_RAW, VSERVO, VSERVO_RAW</td>
+<td>INA180A2 增益 50，配 10mΩ 分流输出 0.5V/A 至 GPIO1</td>
+</tr>
+<tr>
+<td>122</td>
+<td>U17</td>
+<td>充电管理</td>
+<td>LGS4056HEP-4.35</td>
+<td>LGS4056HEP-4.35</td>
+<td>ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP-1</td>
+<td>顶层 Top</td>
+<td>12.7</td>
+<td>12.7</td>
+<td>0</td>
+<td>C20618072</td>
+<td>BAT_RAW, CHG_PROG, CHRG_LED_K, GND, STBY_LED_K, VBUS</td>
+<td>LGS4056HEP-4.35，1S 线性充电 4.35V 截止</td>
+</tr>
+<tr>
+<td>123</td>
+<td>U18</td>
+<td>信号隔离</td>
+<td>TLP281-4</td>
+<td>TLP281-4</td>
+<td>SMD-16_L10.3-W4.4-P1.27-LS7.0-BL</td>
+<td>顶层 Top</td>
+<td>23.495</td>
+<td>35.052</td>
+<td>0</td>
+<td>C433438</td>
+<td>5V, GND, OPTO_LED1, OPTO_LED2, OPTO_LED3, OPTO_LED4, SERVO1, SERVO2</td>
+<td>TLP281-4 四通道光耦，4 路舵机 PWM 隔离与缓冲</td>
+</tr>
+<tr>
+<td>124</td>
+<td>U19</td>
+<td>摄像头电源</td>
+<td>ME6211C28M5G-N</td>
+<td>ME6211C28M5G-N</td>
+<td>SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR</td>
+<td>底层 Bottom</td>
+<td>17.78</td>
+<td>69.088</td>
+<td>0</td>
+<td>C53099</td>
+<td>CAM_AVDD, CAM_VIN, GND</td>
+<td>ME6211C28，CAM_VIN→CAM_AVDD 2.8V</td>
+</tr>
+<tr>
+<td>125</td>
+<td>U20</td>
+<td>摄像头电源</td>
+<td>ME6211C12M5G-N</td>
+<td>ME6211C12M5G-N</td>
+<td>SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL</td>
+<td>底层 Bottom</td>
+<td>17.78</td>
+<td>65.278</td>
+<td>0</td>
+<td>C236672</td>
+<td>CAM_DVDD, CAM_VIN, GND</td>
+<td>ME6211C12，CAM_VIN→CAM_DVDD 1.2V</td>
+</tr>
+</tbody></table><h1 id="section-4">四、最终打样文件与关键器件资料</h1>
+<p>最终打样文件已按修正后的 V7.0 丝印版本重新导出并逐项校验。</p>
+<table>
+<caption>表 4　最终打样文件清单（目录 E:\work\Biomimetic_Butterfly\hardware\）</caption>
+<thead><tr>
+<th>文件名</th>
+<th>大小</th>
+<th>说明</th>
+</tr></thead><tbody>
+<tr>
+<td>Biomimetic_Butterfly_v7_FINAL_Gerber.zip</td>
+<td>320,800 B</td>
+<td>18 条目：4 铜层 + 丝印/阻焊/钢网/板框/钻孔/飞针测试</td>
+</tr>
+<tr>
+<td>Biomimetic_Butterfly_v7_FINAL_BOM.csv</td>
+<td>9,906 B</td>
+<td>61 行物料 / 125 器件，EDA 原生 UTF-16 LE + TSV</td>
+</tr>
+<tr>
+<td>Biomimetic_Butterfly_v7_FINAL_PickAndPlace.csv</td>
+<td>50,950 B</td>
+<td>125 行坐标，EDA 原生 UTF-16 LE + TSV</td>
+</tr>
+<tr>
+<td>Biomimetic_Butterfly_v7_FINAL_Netlist.net</td>
+<td>135,422 B</td>
+<td>Protel2，96 网络 / 421 引脚</td>
+</tr>
+<tr>
+<td>Biomimetic_Butterfly_v7_FINAL_BOM_UTF8.csv</td>
+<td>标准 UTF-8 CSV</td>
+<td>与原生 BOM 同内容，便于 Excel 打开</td>
+</tr>
+<tr>
+<td>Biomimetic_Butterfly_v7_FINAL_PickAndPlace_UTF8.csv</td>
+<td>标准 UTF-8 CSV</td>
+<td>与原生坐标同内容，便于 Excel 打开</td>
+</tr>
+</tbody></table>
+<p>关键器件数据手册链接（U15 TPS61088RHLR、L2 MWSA1004-1R0MT、U16 INA180A2IDBVT、U17 LGS4056HEP-4.35、U18 TLP281-4、C1 CL05A106MP5NUNC 等）见数据源 component_master_utf8.csv 的 Datasheet 列；表 3 已列出全部 125 个器件的立创料号与主要网络。</p>
+</section>
+</body>
+</html>

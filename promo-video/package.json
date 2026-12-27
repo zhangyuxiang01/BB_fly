@@ -1,0 +1,21 @@
+{
+  "name": "biomimetic-butterfly-promo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EasyEDA Pro CLI capability promo film - Biomimetic_Butterfly v7 PCB",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.240",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.240",
+    "playwright-core": "^1.49.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}

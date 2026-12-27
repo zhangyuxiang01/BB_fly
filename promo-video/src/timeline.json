@@ -1,0 +1,112 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "totalFrames": 4176,
+  "bpm": 100,
+  "beats": 232,
+  "scenes": [
+    {
+      "id": "hook", "step": -1, "start": 0, "dur": 108,
+      "zh": "一块会飞的板，AI 从需求做到打样",
+      "en": "A flight board that AI took from brief to fab-ready",
+      "sub": "概念图示意 → EDA 光追渲染"
+    },
+    {
+      "id": "install", "step": 0, "start": 108, "dur": 162,
+      "zh": "先装好桌面客户端，CLI 直接内置",
+      "en": "Install the desktop client — the CLI is built in",
+      "sub": "lceda-pro-windows-x64-4.1.140.exe"
+    },
+    {
+      "id": "handoff", "step": 1, "start": 270, "dur": 144,
+      "zh": "把文档里的提示词，交给 AI",
+      "en": "Hand the doc's prompt to your AI agent",
+      "sub": "lceda-pro doctor → connected:true"
+    },
+    {
+      "id": "cli", "step": 2, "start": 414, "dur": 234,
+      "zh": "会话、调用、文档、MCP，一个 CLI 全接管",
+      "en": "Sessions, invoke, docs, MCP — one CLI drives it all",
+      "sub": "session · invoke · doc api · --mcp stdio"
+    },
+    {
+      "id": "brief", "step": 3, "start": 648, "dur": 198,
+      "zh": "一句话，把整块板交给 AI",
+      "en": "One sentence hands the whole board to AI",
+      "sub": "30×80 mm · 4 层 · 125 器件 · 96 网络"
+    },
+    {
+      "id": "schematic", "step": 4, "start": 846, "dur": 360,
+      "zh": "八个 Agent 光标，落下两张原理图",
+      "en": "Eight agent cursors lay down two schematic sheets",
+      "sub": "P1 主控·外设 / P2 电源·保护"
+    },
+    {
+      "id": "sim", "step": 5, "start": 1206, "dur": 234,
+      "zh": "先仿真，再画板：电池采样 3.0–4.2 V → 1.5–2.1 V",
+      "en": "Simulate first: 3.0–4.2 V maps to 1.5–2.1 V",
+      "sub": "NGspice 真实仿真 · VBAT_ADC 100k/100k · 1534 点波形"
+    },
+    {
+      "id": "layout", "step": 6, "start": 1440, "dur": 666,
+      "zh": "125 个器件各归其位，3700 段走线按连通顺序生长",
+      "en": "125 parts find their place; 3700 track segments grow in order",
+      "sub": "30×80 mm · 4 层 · 96 网络 · 479 过孔"
+    },
+    {
+      "id": "stackup", "step": 7, "start": 2106, "dur": 486,
+      "zh": "四层叠起来看：叠层、规则、电源与去耦逐项核对",
+      "en": "Four layers, checked rule by rule",
+      "sub": "1.6 mm · 1 oz · 5/5 mil · 12/6 mil"
+    },
+    {
+      "id": "drc", "step": 8, "start": 2592, "dur": 108,
+      "zh": "DRC 从 11 到 0，严格检查一个不留",
+      "en": "DRC: 11 errors down to zero",
+      "sub": "0 error · 0 warning · 0 unrouted ｜ v7 历史修复 11 → 0"
+    },
+    {
+      "id": "finished", "step": 9, "start": 2700, "dur": 234,
+      "zh": "Gerber、BOM、坐标、网表，一次导出",
+      "en": "Gerber, BOM, pick-and-place, netlist — exported",
+      "sub": "pcb_ManufactureData.* → File"
+    },
+    {
+      "id": "details", "step": 9, "start": 2934, "dur": 198,
+      "zh": "翻到背面：版本、工艺、分区，板子自己会说话",
+      "en": "Flip it over: version, process and zones printed in silk",
+      "sub": "BFLY-FCS V7.0 · JLCPCB 4L 1.6MM 1OZ"
+    },
+    {
+      "id": "raytracer", "step": 9, "start": 3132, "dur": 162,
+      "zh": "内置光追渲染器，板色与喷镀随手切换",
+      "en": "Built-in ray tracer: solder mask and pad finish on tap",
+      "sub": "PCB_RayTracerEngine"
+    },
+    {
+      "id": "colors", "step": 9, "start": 3294, "dur": 270,
+      "zh": "七色阻焊，按拍点换装",
+      "en": "Seven solder mask colors, on the beat",
+      "sub": "setRenderConfigurations({ pcbMaterialConfig })"
+    },
+    {
+      "id": "recreate", "step": 10, "start": 3564, "dur": 216,
+      "zh": "复刻这块板，只要一段 Prompt",
+      "en": "To rebuild this board, one prompt is all it takes",
+      "sub": "同一份数据生成复刻 Prompt"
+    },
+    {
+      "id": "order", "step": 11, "start": 3780, "dur": 306,
+      "zh": "一行命令，生成下单链接：参数已填好，只等你确认",
+      "en": "One command builds the order link — parameters already filled",
+      "sub": "getPcbOrderUrl() → 公开未登录页面 · 参数已填 · 未提交订单"
+    },
+    {
+      "id": "outro", "step": 11, "start": 4086, "dur": 90,
+      "zh": "嘉立创EDA CLI · 让 AI 把想法做成板",
+      "en": "EasyEDA Pro CLI — from idea to board with AI",
+      "sub": "lceda-pro --mcp stdio"
+    }
+  ]
+}

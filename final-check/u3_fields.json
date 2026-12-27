@@ -1,0 +1,462 @@
+{
+  "compSample": [
+    {
+      "async": true,
+      "primitiveType": "Component",
+      "layer": 2,
+      "x": 280,
+      "y": 292,
+      "rotation": 0,
+      "primitiveLock": false,
+      "addIntoBom": true,
+      "component": {
+        "libraryUuid": "2c679fad7119476ea927c740ae70489d",
+        "uuid": {
+          "name": "CL05A106MQ5NUNZ",
+          "source": "",
+          "uuid": "899c7b70a0ba82ba"
+        }
+      },
+      "primitiveId": "b1b6e426adbf118a",
+      "footprint": {
+        "libraryUuid": "2c679fad7119476ea927c740ae70489d",
+        "uuid": "da69ce23c4a690f8",
+        "name": "C0402"
+      },
+      "model3D": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0|0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      },
+      "designator": "C1",
+      "pads": [
+        {
+          "primitiveId": "e7",
+          "net": "GND",
+          "padNumber": "2"
+        },
+        {
+          "primitiveId": "e8",
+          "net": "V6",
+          "padNumber": "1"
+        }
+      ],
+      "name": "={Value}",
+      "uniqueId": "gge49",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerId": "CL05A106MP5NUNC",
+      "supplier": "LCSC",
+      "supplierId": "C315248",
+      "otherProperty": {
+        "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+        "3D Model": "36a51122f27c49738f86b3bfa98863e0|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+        "Footprint": "C0402",
+        "LCSC Part Name": "10uF ?20% 10V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05A106MP5NUNC/297154.html",
+        "Value": "10uF",
+        "Tolerance": "±20%",
+        "Voltage Rating": "10V",
+        "Temperature Coefficient": "X5R",
+        "Description": "????10uF;???:?20%;??????:10V;??????:X5R;",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I50"
+      }
+    },
+    {
+      "async": true,
+      "primitiveType": "Component",
+      "layer": 2,
+      "x": 360,
+      "y": 220,
+      "rotation": 0,
+      "primitiveLock": false,
+      "addIntoBom": true,
+      "component": {
+        "libraryUuid": "2c679fad7119476ea927c740ae70489d",
+        "uuid": {
+          "name": "CL05B104KO5NNNC",
+          "source": "",
+          "uuid": "5fec165131fe8699"
+        }
+      },
+      "primitiveId": "165713d95e81b804",
+      "footprint": {
+        "libraryUuid": "2c679fad7119476ea927c740ae70489d",
+        "uuid": "da69ce23c4a690f8",
+        "name": "C0402"
+      },
+      "model3D": {
+        "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+        "uuid": "36a51122f27c49738f86b3bfa98863e0|0819f05c4eef4c71ace90d822a990e87",
+        "name": "C0402_L1.0-W0.5-H0.5"
+      },
+      "designator": "C2",
+      "pads": [
+        {
+          "primitiveId": "e7",
+          "net": "GND",
+          "padNumber": "2"
+        },
+        {
+          "primitiveId": "e8",
+          "net": "V6",
+          "padNumber": "1"
+        }
+      ],
+      "name": "={Value}",
+      "uniqueId": "gge50",
+      "manufacturer": "SAMSUNG(三星)",
+      "manufacturerId": "CL05B104KO5NNNC",
+      "supplier": "LCSC",
+      "supplierId": "C1525",
+      "otherProperty": {
+        "3D Model Title": "C0402_L1.0-W0.5-H0.5",
+        "3D Model": "36a51122f27c49738f86b3bfa98863e0|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Transform": "39.37,19.685,0,0,0,0,0,0,0",
+        "Footprint": "C0402",
+        "LCSC Part Name": "100nF ±10% 16V",
+        "Supplier Footprint": "0402",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CL05B104KO5NNNC/1877.html",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "16V",
+        "Temperature Coefficient": "X7R",
+        "Description": "容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I51"
+      }
+    }
+  ],
+  "padSample": [
+    {
+      "async": true,
+      "primitiveType": "Pad",
+      "layer": 2,
+      "padNumber": "2",
+      "x": 296.5,
+      "y": 292,
+      "rotation": 0,
+      "pad": [
+        "RECT",
+        19.7,
+        21.3,
+        0
+      ],
+      "net": "GND",
+      "hole": null,
+      "holeOffsetX": 0,
+      "holeOffsetY": 0,
+      "holeRotation": 0,
+      "metallization": true,
+      "padType": 0,
+      "specialPad": [],
+      "solderMaskAndPasteMaskExpansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      },
+      "heatWelding": null,
+      "primitiveLock": false,
+      "primitiveId": "b1b6e426adbf118ae7"
+    },
+    {
+      "async": true,
+      "primitiveType": "Pad",
+      "layer": 2,
+      "padNumber": "1",
+      "x": 263.5,
+      "y": 292,
+      "rotation": 0,
+      "pad": [
+        "RECT",
+        19.7,
+        21.3,
+        0
+      ],
+      "net": "V6",
+      "hole": null,
+      "holeOffsetX": 0,
+      "holeOffsetY": 0,
+      "holeRotation": 0,
+      "metallization": true,
+      "padType": 0,
+      "specialPad": [],
+      "solderMaskAndPasteMaskExpansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      },
+      "heatWelding": null,
+      "primitiveLock": false,
+      "primitiveId": "b1b6e426adbf118ae8"
+    },
+    {
+      "async": true,
+      "primitiveType": "Pad",
+      "layer": 2,
+      "padNumber": "2",
+      "x": 376.5,
+      "y": 220,
+      "rotation": 0,
+      "pad": [
+        "RECT",
+        19.7,
+        21.3,
+        0
+      ],
+      "net": "GND",
+      "hole": null,
+      "holeOffsetX": 0,
+      "holeOffsetY": 0,
+      "holeRotation": 0,
+      "metallization": true,
+      "padType": 0,
+      "specialPad": [],
+      "solderMaskAndPasteMaskExpansion": {
+        "topSolderMask": 2,
+        "bottomSolderMask": 2,
+        "topPasteMask": 0,
+        "bottomPasteMask": 0
+      },
+      "heatWelding": null,
+      "primitiveLock": false,
+      "primitiveId": "165713d95e81b804e7"
+    }
+  ],
+  "lineSample": [
+    {
+      "async": true,
+      "primitiveType": "Line",
+      "net": "3V3",
+      "layer": 1,
+      "startX": 709.2,
+      "startY": 1903.7,
+      "endX": 710.5,
+      "endY": 1903.6,
+      "lineWidth": 5,
+      "primitiveLock": false,
+      "primitiveId": "dd1faea01880cf40"
+    },
+    {
+      "async": true,
+      "primitiveType": "Line",
+      "net": "3V3",
+      "layer": 1,
+      "startX": 710.5,
+      "startY": 2008.6,
+      "endX": 700.5,
+      "endY": 2018.6,
+      "lineWidth": 5,
+      "primitiveLock": false,
+      "primitiveId": "739a47dda84c3dc4"
+    },
+    {
+      "async": true,
+      "primitiveType": "Line",
+      "net": "3V3",
+      "layer": 1,
+      "startX": 700.5,
+      "startY": 2018.6,
+      "endX": 700.5,
+      "endY": 2053.6,
+      "lineWidth": 5,
+      "primitiveLock": false,
+      "primitiveId": "da48903e78af7920"
+    }
+  ],
+  "viaSample": [
+    {
+      "async": true,
+      "primitiveType": "Via",
+      "net": "3V3",
+      "x": 155.5,
+      "y": 3003.6000000000004,
+      "holeDiameter": 6,
+      "diameter": 12,
+      "viaType": 0,
+      "designRuleBlindViaName": "",
+      "solderMaskExpansion": null,
+      "primitiveLock": false,
+      "primitiveId": "27007f868646cd4d"
+    },
+    {
+      "async": true,
+      "primitiveType": "Via",
+      "net": "3V3",
+      "x": 155.5,
+      "y": 2628.6000000000004,
+      "holeDiameter": 6,
+      "diameter": 12,
+      "viaType": 0,
+      "designRuleBlindViaName": "",
+      "solderMaskExpansion": null,
+      "primitiveLock": false,
+      "primitiveId": "11aadb5805b0c158"
+    },
+    {
+      "async": true,
+      "primitiveType": "Via",
+      "net": "3V3",
+      "x": 800.5,
+      "y": 2298.6,
+      "holeDiameter": 6,
+      "diameter": 12,
+      "viaType": 0,
+      "designRuleBlindViaName": "",
+      "solderMaskExpansion": null,
+      "primitiveLock": false,
+      "primitiveId": "76ce5d09a5805fdd"
+    }
+  ],
+  "pourSample": [
+    {
+      "async": true,
+      "primitiveType": "Pour",
+      "net": "GND",
+      "layer": 2,
+      "complexPolygon": {
+        "polygon": [
+          20,
+          20,
+          "L",
+          20,
+          3130,
+          1160,
+          3130,
+          1160,
+          20,
+          20,
+          20
+        ]
+      },
+      "pourFillMethod": "solid",
+      "preserveSilos": false,
+      "pourName": "POUR1",
+      "pourPriority": 0,
+      "lineWidth": 0.2,
+      "primitiveLock": false,
+      "primitiveId": "2178a4de2bb81e67"
+    },
+    {
+      "async": true,
+      "primitiveType": "Pour",
+      "net": "GND",
+      "layer": 15,
+      "complexPolygon": {
+        "polygon": [
+          "R",
+          -10,
+          3160,
+          1181,
+          3150,
+          0,
+          0
+        ]
+      },
+      "pourFillMethod": "solid",
+      "preserveSilos": false,
+      "pourName": "GND_INNER1",
+      "pourPriority": 0,
+      "lineWidth": 0.2,
+      "primitiveLock": false,
+      "primitiveId": "f46df92bc79763b1"
+    }
+  ],
+  "keys": {
+    "comp": [
+      "addIntoBom",
+      "async",
+      "component",
+      "designator",
+      "footprint",
+      "layer",
+      "manufacturer",
+      "manufacturerId",
+      "model3D",
+      "name",
+      "otherProperty",
+      "pads",
+      "primitiveId",
+      "primitiveLock",
+      "primitiveType",
+      "rotation",
+      "silkColor",
+      "supplier",
+      "supplierId",
+      "uniqueId",
+      "x",
+      "y"
+    ],
+    "pad": [
+      "async",
+      "heatWelding",
+      "hole",
+      "holeOffsetX",
+      "holeOffsetY",
+      "holeRotation",
+      "layer",
+      "metallization",
+      "net",
+      "pad",
+      "padNumber",
+      "padType",
+      "primitiveId",
+      "primitiveLock",
+      "primitiveType",
+      "rotation",
+      "solderMaskAndPasteMaskExpansion",
+      "specialPad",
+      "x",
+      "y"
+    ],
+    "line": [
+      "async",
+      "endX",
+      "endY",
+      "layer",
+      "lineWidth",
+      "net",
+      "primitiveId",
+      "primitiveLock",
+      "primitiveType",
+      "startX",
+      "startY"
+    ],
+    "via": [
+      "async",
+      "designRuleBlindViaName",
+      "diameter",
+      "holeDiameter",
+      "net",
+      "primitiveId",
+      "primitiveLock",
+      "primitiveType",
+      "solderMaskExpansion",
+      "viaType",
+      "x",
+      "y"
+    ],
+    "pour": [
+      "async",
+      "complexPolygon",
+      "layer",
+      "lineWidth",
+      "net",
+      "pourFillMethod",
+      "pourName",
+      "pourPriority",
+      "preserveSilos",
+      "primitiveId",
+      "primitiveLock",
+      "primitiveType"
+    ]
+  }
+}
