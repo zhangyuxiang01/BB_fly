@@ -499,3 +499,12 @@ idf.py build flash monitor
 - **闸门（stdlib，离线）**：`deliverable_gate.py`（BF-DLV-01..06：Gerber 18 条目 / BOM 61 行 125 件 / PnP 125 / 主表 125 / 丝印 `BFLY-FCS V7.0`+`REV7.0 4L1.6` / NC 38）；`netlist_gate.py`（BF-NET-01..04：96 网络 421 引脚、原理图/PCB 逐引脚 0 差异、`VBAT_ADC` 四引脚拓扑）；`clearance_gate.py`（BF-CLR-01..03：碰撞 0、净空 44.194 mil=1.1225 mm、U1/U3 坐标）；`battery_gate.py`（BF-PWR-01..04：R9/R10 100kΩ+C15 100nF、分压比 2.0、ADC 2.175 V、阈值 4.35/3.75/3.50/3.35 单调）；`audit_all.py` 汇总。
 - **实测**：`python tools/audit_all.py --root ../..` → `passed: true`、`summary {gates:4, gates_passed:4, checks:17, checks_passed:17}`、exit 0；`python -m unittest discover -s tests -v` → `Ran 9 tests ... OK`（黄金报告一致 + 汇总 CLI + 规则覆盖 + 6 个负向样本：Gerber 少条目 / BOM 数量 / 丝印回退 V1.0 / 网表删 C15-1 / U3 逼近 U1 / 满充阈值改 4.25 V）。Agent.md 与项目 README 已加 skills/ 索引。
 - **边界**：通用布线铁律仍归 `lceda-layout-skill`；本 Skill 只管仿生蝴蝶整机工程门禁、打样交付与验收证据。未执行实板焊接/飞行验证（`bringup_5level.md` 为方法规范）。
+
+---
+
+## 17. 2026-12-28 GitHub 仓库发布与演示视频上线
+
+- **远程仓库**：`https://github.com/zhangyuxiang01/BB_fly`（Public，默认分支 `main`）。首推 `main` 至 `324ce06`（实际仓库地址回填 + media 视频链接）。
+- **演示视频**：`promo-video/out/biomimetic-butterfly-cli-promo.mp4`（71,188,463 B / 1920×1080 / 139.2 s）与封面 `demo_cover.jpg` 托管于独立 `media` 孤儿分支（不占用 `main` 体积）；README 首页封面点击跳转成片，附「在线播放 / 直接下载 / 宣发片源码」链接，章节时间轴折叠展开。
+- **验收表**：`docs/ACCEPTANCE.md` 第 1.1 项由 TODO → PASS；`.github/workflows/ci.yml` 在 GitHub Actions 运行项目测试 + Skill 闸门 + Skill 单元测试。
+- **网络适配**：本仓库 git 配置 `http.postBuffer=512MB`、`http.version=HTTP/1.1`、`pack.threads=1`；首次 push 曾遇 HTTP 408，调整后成功。
