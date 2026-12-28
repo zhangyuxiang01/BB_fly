@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Node / Remotion
+node_modules/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+~$*
+
+# 密钥与环境
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# 归档、备份与日志
+hardware/旧版归档/
+*.log
+
+# 大体积产物（可由源码/脚本重建；视频成片放 GitHub Releases）
+promo-video/work/
+promo-video/out/
+promo-video/public/
