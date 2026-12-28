@@ -505,6 +505,6 @@ idf.py build flash monitor
 ## 17. 2026-12-28 GitHub 仓库发布与演示视频上线
 
 - **远程仓库**：`https://github.com/zhangyuxiang01/BB_fly`（Public，默认分支 `main`）。首推 `main` 至 `324ce06`（实际仓库地址回填 + media 视频链接）。
-- **演示视频**：`promo-video/out/biomimetic-butterfly-cli-promo.mp4`（71,188,463 B / 1920×1080 / 139.2 s）与封面 `demo_cover.jpg` 托管于独立 `media` 孤儿分支（不占用 `main` 体积）；README 首页封面点击跳转成片，附「在线播放 / 直接下载 / 宣发片源码」链接，章节时间轴折叠展开。
+- **演示视频**：`promo-video/out/biomimetic-butterfly-cli-promo.mp4`（71,188,463 B / 1920×1080 / 139.2 s）、封面 `demo_cover.jpg` 与首页动图预览 `demo_preview.webp`（960×540 / 134 帧 / 16.7 s / 1.75 MB，取 hook + 布局生长 + DRC 11→0 三段）托管于独立 `media` 孤儿分支（不占用 `main` 体积）；README 首页展示「封面 + 自动播放动图 + 在线播放 / 直接下载 / 宣发片源码」链接，章节时间轴折叠展开。GitHub 会过滤 `<video>` 标签，故采用 lceda-layout-skill 同款「WebP 动图预览 + media 分支完整 MP4」方案。
 - **验收表**：`docs/ACCEPTANCE.md` 第 1.1 项由 TODO → PASS；`.github/workflows/ci.yml` 在 GitHub Actions 运行项目测试 + Skill 闸门 + Skill 单元测试。
 - **网络适配**：本仓库 git 配置 `http.postBuffer=512MB`、`http.version=HTTP/1.1`、`pack.threads=1`；首次 push 曾遇 HTTP 408，调整后成功。
