@@ -107,15 +107,15 @@ powershell -ExecutionPolicy Bypass -File skills/biomimetic-butterfly-engineering
 bash skills/biomimetic-butterfly-engineering/scripts/install.sh
 ```
 
-不安装也可直接在项目内运行闸门：`python skills/biomimetic-butterfly-engineering/tools/audit_all.py --root .`。
+不安装也可直接在项目内运行：`python skills/biomimetic-butterfly-engineering/tools/audit_all.py --root .`。
 
 ## 实测工程效果展示
 
 <table>
   <tr>
-    <th width="33%" align="center">严格 DRC：v7 真实修复 11 → 0</th>
-    <th width="33%" align="center">公开未登录下单页：参数预填</th>
-    <th width="33%" align="center">嘉立创EDA CLI 4.1.140 光追 3D</th>
+    <th width="33%" align="center">严格 DRC：真实修复 11 → 0</th>
+    <th width="33%" align="center">嘉立创EDA下单页</th>
+    <th width="33%" align="center">嘉立创EDA CLI 4.1.140</th>
   </tr>
   <tr>
     <td width="33%" align="center"><a href="docs/images/drc_11_to_0.jpg"><img src="docs/images/drc_11_to_0.jpg" alt="严格 DRC 11 到 0" width="100%" /></a></td>
@@ -134,7 +134,7 @@ bash skills/biomimetic-butterfly-engineering/scripts/install.sh
 
 - **官方能力**：`eda.pcb_Primitive*` / `eda.pcb_Drc.check(true,false,true)` 严格 DRC、`eda.pcb_Document.getRatlines()` 飞线检查、`eda.pcb_PrimitivePour.rebuildAllCopperRegions()` 覆铜重建、`eda_export` 导出 Gerber / BOM / Pick&Place / Netlist、`PCB_RayTracerEngine.exportImage()` 光追渲染。
 - **本仓库的职责**：把「DRC 0 / 飞线 0 / 网表一致 / 3D 净空 / 版本丝印 / 制造文件」固化为**离线可复现**的 `tests/` 与 `skills/.../tools/` 闸门；无需启动 EDA 即可验证交付质量。
-- **底座 Skill**：通用布板铁律（横平竖直、禁 T 型、过孔预检、`route_score.py` 门槛等）仍由 [`lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill) 负责；本仓库的 Skill 只管仿生蝴蝶整机工程门禁、打样交付与验收证据，二者边界清晰。
+- **底座 Skill**：通用布板铁律（横平竖直、禁 T 型、过孔预检、`route_score.py` 门槛等）仍由 [`lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill) 负责；本仓库的 Skill 只管仿生蝴蝶整机工程、打样交付与验收证据，二者边界清晰。
 
 ## 手动安装与环境依赖
 
@@ -157,7 +157,7 @@ python --version   # 期望 Python 3.10 或更高
 加载工程级 Skill 后，在改板 / 重布 / 导出前可直接复制发送：
 
 ```text
-请严格加载并执行 skills/biomimetic-butterfly-engineering/SKILL.md，按 Phase 0 → 4 推进，每完成一个 Phase 暂停并按 §0 模板输出回执。强制遵守：1) 基准唯一（hardware/ 只留 V7 FINAL 最终版，旧版进 旧版归档/）；2) 3D 本体净空优先（U1/U3 间隙 ≥ 1.12 mm）；3) 改线必重建覆铜并复验严格 DRC 0 / 飞线 0；4) 位号以 V7 BOM 为准；5) 丝印版本不可回退（BFLY-FCS V7.0 / REV7.0 4L1.6）；6) 原理图 / PCB / 导出网表三份一致；7) 导出后运行 python tools/audit_all.py --root ../.. 与 python tests/run_all.py，贴出真实输出前不得宣称可打样。
+请严格加载并执行 skills/biomimetic-butterfly-engineering/SKILL.md，按 Phase 0 → 7 推进，强制遵守：1) 基准唯一（hardware/ 只留 V7 FINAL 最终版，旧版进 旧版归档/）；2) 3D 本体净空优先（U1/U3 间隙 ≥ 1.12 mm）；3) 改线必重建覆铜并复验严格 DRC 0 / 飞线 0；4) 位号以 V7 BOM 为准；5) 丝印版本不可回退（BFLY-FCS V7.0 / REV7.0 4L1.6）；6) 原理图 / PCB / 导出网表三份一致；7) 导出后运行 python tools/audit_all.py --root ../.. 与 python tests/run_all.py，贴出真实输出前不得宣称可打样。
 ```
 
 ## 运行命令
