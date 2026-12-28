@@ -24,6 +24,8 @@ secrets.json
 
 # 归档、备份与日志
 hardware/旧版归档/
+_ref_butterfly/
+build/
 *.log
 
 # 大体积产物（可由源码/脚本重建；视频成片放 GitHub Releases）
