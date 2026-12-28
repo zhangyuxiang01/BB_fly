@@ -16,12 +16,6 @@
 
 <p align="center">
   <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">
-    <img src="docs/images/demo_cover.jpg" alt="仿生机械扑翼蝴蝶 V7 全流程宣发片封面" width="88%" />
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">
     <img src="https://raw.githubusercontent.com/zhangyuxiang01/BB_fly/media/demo_preview.webp" alt="宣发片动图预览：概念图 → 布局生长 → 严格 DRC 11→0（点击播放完整视频）" width="88%" />
   </a>
 </p>
@@ -32,14 +26,10 @@
 
 <p align="center">
   <strong>▶ <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">GitHub 在线播放</a></strong>
-  &nbsp;·&nbsp;
-  <strong><a href="https://raw.githubusercontent.com/zhangyuxiang01/BB_fly/media/biomimetic-butterfly-cli-promo.mp4">直接下载 MP4</a></strong>
-  &nbsp;·&nbsp;
-  <a href="promo-video/">宣发片源码</a>
 </p>
 
 <p align="center">
-  <strong>嘉立创EDA CLI 能力宣发片（仿生蝴蝶 V7 为主角）</strong>
+  <strong>嘉立创EDA CLI 能力宣发片（仿生蝴蝶为主角）</strong>
   &nbsp;·&nbsp; 1920×1080 / 30 fps / 139.2 s / 100 BPM
   &nbsp;·&nbsp; 成片约 68 MB，托管于 <code>media</code> 分支（不占用 <code>main</code> 体积）
 </p>
@@ -107,15 +97,15 @@ powershell -ExecutionPolicy Bypass -File skills/biomimetic-butterfly-engineering
 bash skills/biomimetic-butterfly-engineering/scripts/install.sh
 ```
 
-不安装也可直接在项目内运行闸门：`python skills/biomimetic-butterfly-engineering/tools/audit_all.py --root .`。
+不安装也可直接在项目内运行：`python skills/biomimetic-butterfly-engineering/tools/audit_all.py --root .`。
 
 ## 实测工程效果展示
 
 <table>
   <tr>
     <th width="33%" align="center">严格 DRC：v7 真实修复 11 → 0</th>
-    <th width="33%" align="center">公开未登录下单页：参数预填</th>
-    <th width="33%" align="center">嘉立创EDA CLI 4.1.140 光追 3D</th>
+    <th width="33%" align="center">嘉立创EDA登录下单页</th>
+    <th width="33%" align="center">嘉立创EDA CLI</th>
   </tr>
   <tr>
     <td width="33%" align="center"><a href="docs/images/drc_11_to_0.jpg"><img src="docs/images/drc_11_to_0.jpg" alt="严格 DRC 11 到 0" width="100%" /></a></td>
@@ -134,7 +124,7 @@ bash skills/biomimetic-butterfly-engineering/scripts/install.sh
 
 - **官方能力**：`eda.pcb_Primitive*` / `eda.pcb_Drc.check(true,false,true)` 严格 DRC、`eda.pcb_Document.getRatlines()` 飞线检查、`eda.pcb_PrimitivePour.rebuildAllCopperRegions()` 覆铜重建、`eda_export` 导出 Gerber / BOM / Pick&Place / Netlist、`PCB_RayTracerEngine.exportImage()` 光追渲染。
 - **本仓库的职责**：把「DRC 0 / 飞线 0 / 网表一致 / 3D 净空 / 版本丝印 / 制造文件」固化为**离线可复现**的 `tests/` 与 `skills/.../tools/` 闸门；无需启动 EDA 即可验证交付质量。
-- **底座 Skill**：通用布板铁律（横平竖直、禁 T 型、过孔预检、`route_score.py` 门槛等）仍由 [`lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill) 负责；本仓库的 Skill 只管仿生蝴蝶整机工程门禁、打样交付与验收证据，二者边界清晰。
+- **底座 Skill**：通用布板铁律（横平竖直、禁 T 型、过孔预检、`route_score.py` 门槛等）仍由 [`lceda-layout-skill`](https://github.com/staystrongluo-eng/lceda-layout-skill) 负责；本仓库的 Skill 只管仿生蝴蝶整机工程、打样交付与验收证据，二者边界清晰。
 
 ## 手动安装与环境依赖
 
@@ -157,7 +147,7 @@ python --version   # 期望 Python 3.10 或更高
 加载工程级 Skill 后，在改板 / 重布 / 导出前可直接复制发送：
 
 ```text
-请严格加载并执行 skills/biomimetic-butterfly-engineering/SKILL.md，按 Phase 0 → 4 推进，每完成一个 Phase 暂停并按 §0 模板输出回执。强制遵守：1) 基准唯一（hardware/ 只留 V7 FINAL 最终版，旧版进 旧版归档/）；2) 3D 本体净空优先（U1/U3 间隙 ≥ 1.12 mm）；3) 改线必重建覆铜并复验严格 DRC 0 / 飞线 0；4) 位号以 V7 BOM 为准；5) 丝印版本不可回退（BFLY-FCS V7.0 / REV7.0 4L1.6）；6) 原理图 / PCB / 导出网表三份一致；7) 导出后运行 python tools/audit_all.py --root ../.. 与 python tests/run_all.py，贴出真实输出前不得宣称可打样。
+请严格加载并执行 skills/biomimetic-butterfly-engineering/SKILL.md，按 Phase 0 → 7 推进。强制遵守：1) 基准唯一（hardware/ 只留 V7 FINAL 最终版，旧版进 旧版归档/）；2) 3D 本体净空优先（U1/U3 间隙 ≥ 1.12 mm）；3) 改线必重建覆铜并复验严格 DRC 0 / 飞线 0；4) 位号以 V7 BOM 为准；5) 丝印版本不可回退（BFLY-FCS V7.0 / REV7.0 4L1.6）；6) 原理图 / PCB / 导出网表三份一致；7) 导出后运行 python tools/audit_all.py --root ../.. 与 python tests/run_all.py，贴出真实输出前不得宣称可打样。
 ```
 
 ## 运行命令
@@ -181,7 +171,7 @@ python tools/build_bom_html.py
 cd promo-video && npm install && npm run build && cd ..
 ```
 
-> 在 Windows PowerShell 中如遇中文输出解码错误，可先执行 `$env:PYTHONUTF8 = "1"`。严格 DRC 与离线闸门通过不等于打样或量产认证，打样与装配请自行复核工艺参数。
+> 在 Windows PowerShell 中如遇中文输出解码错误，可先执行 `$env:PYTHONUTF8 = "1"`。严格 DRC 通过不等于打样或量产认证，打样与装配请自行复核工艺参数。
 
 ## 测试案例与预期结果
 
