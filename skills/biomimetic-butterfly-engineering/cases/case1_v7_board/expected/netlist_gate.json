@@ -1,0 +1,62 @@
+{
+  "gate": "netlist",
+  "rule_prefix": "BF-NET",
+  "passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "rule": "BF-NET-01",
+      "ok": true,
+      "detail": {
+        "nets": 96,
+        "pins": 421,
+        "expected_nets": 96,
+        "expected_pins": 421
+      }
+    },
+    {
+      "rule": "BF-NET-02",
+      "ok": true,
+      "detail": {
+        "label": "原理图",
+        "diff_count": 0,
+        "sample": []
+      }
+    },
+    {
+      "rule": "BF-NET-03",
+      "ok": true,
+      "detail": {
+        "label": "PCB",
+        "diff_count": 0,
+        "sample": []
+      }
+    },
+    {
+      "rule": "BF-NET-04",
+      "ok": true,
+      "detail": {
+        "VBAT_ADC": [
+          "C15-1",
+          "R10-1",
+          "R9-2",
+          "U1-4"
+        ],
+        "expected": [
+          "C15-1",
+          "R10-1",
+          "R9-2",
+          "U1-4"
+        ],
+        "R9-1_in_VBAT": true,
+        "R10-2_C15-2_in_GND": true
+      }
+    }
+  ],
+  "metrics": {
+    "nets": 96,
+    "pins": 421,
+    "sch_diff": 0,
+    "pcb_diff": 0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "gate": "battery",
+  "rule_prefix": "BF-PWR",
+  "passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "rule": "BF-PWR-01",
+      "ok": true,
+      "detail": {
+        "got": {
+          "R9": "100kΩ",
+          "R10": "100kΩ",
+          "C15": "100nF"
+        },
+        "expected": {
+          "R9": "100kΩ",
+          "R10": "100kΩ",
+          "C15": "100nF"
+        }
+      }
+    },
+    {
+      "rule": "BF-PWR-02",
+      "ok": true,
+      "detail": {
+        "top_k": 100.0,
+        "bot_k": 100.0,
+        "ratio": 2.0,
+        "expected_ratio": 2.0
+      }
+    },
+    {
+      "rule": "BF-PWR-03",
+      "ok": true,
+      "detail": {
+        "full_v": 4.35,
+        "adc_full_v": 2.175,
+        "expected_adc_v": 2.175,
+        "adc_max_v": 3.3,
+        "limit_ok": true
+      }
+    },
+    {
+      "rule": "BF-PWR-04",
+      "ok": true,
+      "detail": {
+        "values": {
+          "full": 4.35,
+          "warn": 3.75,
+          "crit": 3.5,
+          "cutoff": 3.35
+        },
+        "expected": {
+          "full": 4.35,
+          "warn": 3.75,
+          "crit": 3.5,
+          "cutoff": 3.35
+        },
+        "monotonic": true
+      }
+    }
+  ],
+  "metrics": {
+    "top_k": 100.0,
+    "bot_k": 100.0,
+    "ratio": 2.0,
+    "full_v": 4.35,
+    "adc_full_v": 2.175
+  }
+}

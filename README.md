@@ -27,6 +27,7 @@ Biomimetic_Butterfly/
 ├── final-check/               核查证据：网表、几何、验收 JSON（测试数据源）
 ├── docs/                      设计文档、丝印规范、目标验收表 ACCEPTANCE.md
 ├── promo-video/               CLI 能力宣发片 Remotion 源码（素材/成片见 GitHub Releases）
+├── skills/                    项目内工程级 Skill：biomimetic-butterfly-engineering（4 闸门 17 判据 + 9 测试）
 ├── Agent.md                   技术要点、布局决策与历次修复记录
 ├── DEBUG_OPERATION.md         硬件接口、烧录、串口命令与排障手册
 ├── README.md
@@ -133,6 +134,7 @@ git log --date=short --format="%h %ad %s"
 - [`DEBUG_OPERATION.md`](DEBUG_OPERATION.md)：接口说明、首装上电/充电测试、ESP‑IDF 烧录、串口命令、故障排查。
 - [`docs/PCB_ANNOTATION_SPEC.md`](docs/PCB_ANNOTATION_SPEC.md)：丝印与功能分区标注规范。
 - [`docs/ACCEPTANCE.md`](docs/ACCEPTANCE.md)：开源交付目标验收表。
+- [`skills/biomimetic-butterfly-engineering/`](skills/biomimetic-butterfly-engineering/README.md)：仿生扑翼蝴蝶工程级 Skill（SKILL.md + 7 篇 references + 4 个闸门 17 条判据 + 9 个回归测试 + 案例）。
 - `firmware/cyberbrick_tx/README.md`：CyberBrick 遥控中继（MicroPython）部署说明。
 
 ## 说明与限制

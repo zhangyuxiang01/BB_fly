@@ -1,0 +1,80 @@
+{
+  "gate": "deliverable",
+  "rule_prefix": "BF-DLV",
+  "passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "rule": "BF-DLV-01",
+      "ok": true,
+      "detail": {
+        "entries": 18,
+        "expected_entries": 18,
+        "missing_required": []
+      }
+    },
+    {
+      "rule": "BF-DLV-02",
+      "ok": true,
+      "detail": {
+        "rows": 61,
+        "qty": 125,
+        "designators": 125,
+        "unique_designators": 125
+      }
+    },
+    {
+      "rule": "BF-DLV-03",
+      "ok": true,
+      "detail": {
+        "rows": 125,
+        "designator_set_equal_bom": true,
+        "only_pnp": [],
+        "only_bom": []
+      }
+    },
+    {
+      "rule": "BF-DLV-04",
+      "ok": true,
+      "detail": {
+        "rows": 125,
+        "designator_set_equal_bom": true,
+        "only_master": [],
+        "only_bom": []
+      }
+    },
+    {
+      "rule": "BF-DLV-05",
+      "ok": true,
+      "detail": {
+        "version_strings": [
+          "BFLY-FCS V7.0",
+          "REV7.0 4L1.6"
+        ],
+        "missing": [],
+        "forbidden_found": []
+      }
+    },
+    {
+      "rule": "BF-DLV-06",
+      "ok": true,
+      "detail": {
+        "nc_pads": 38,
+        "expected": 38
+      }
+    }
+  ],
+  "metrics": {
+    "gerber_entries": 18,
+    "bom_rows": 61,
+    "bom_qty": 125,
+    "bom_designators": 125,
+    "pnp_rows": 125,
+    "master_rows": 125,
+    "version_strings": [
+      "BFLY-FCS V7.0",
+      "REV7.0 4L1.6"
+    ],
+    "nc_pads": 38
+  }
+}

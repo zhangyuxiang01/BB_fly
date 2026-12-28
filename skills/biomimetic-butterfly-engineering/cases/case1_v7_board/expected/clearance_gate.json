@@ -1,0 +1,76 @@
+{
+  "gate": "clearance",
+  "rule_prefix": "BF-CLR",
+  "passed": true,
+  "failed": [],
+  "checks": [
+    {
+      "rule": "BF-CLR-01",
+      "ok": true,
+      "detail": {
+        "same_layer": true,
+        "collisions": []
+      }
+    },
+    {
+      "rule": "BF-CLR-02",
+      "ok": true,
+      "detail": {
+        "gap_mil": 44.194,
+        "gap_mm": 1.1225,
+        "expected_gap_mil": 44.194,
+        "min_gap_mm": 0.2,
+        "u1Box": [
+          220.631,
+          2238.013,
+          929.369,
+          3241.987
+        ],
+        "u3Box": [
+          676.181,
+          1996.181,
+          873.819,
+          2193.819
+        ]
+      }
+    },
+    {
+      "rule": "BF-CLR-03",
+      "ok": true,
+      "detail": {
+        "U3": {
+          "got": {
+            "x": 19.304,
+            "y": 54.102,
+            "layer": "顶层 Top",
+            "rot": 180
+          },
+          "want": {
+            "x": 19.304,
+            "y": 54.102,
+            "rot": 180,
+            "layer": "顶层 Top"
+          }
+        },
+        "U1": {
+          "got": {
+            "x": 14.605,
+            "y": 69.596,
+            "layer": "顶层 Top"
+          },
+          "want": {
+            "x": 14.605,
+            "y": 69.596,
+            "layer": "顶层 Top"
+          }
+        }
+      }
+    }
+  ],
+  "metrics": {
+    "same_layer": true,
+    "collisions": 0,
+    "gap_mil": 44.194,
+    "gap_mm": 1.1225
+  }
+}

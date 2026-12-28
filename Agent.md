@@ -489,3 +489,13 @@ idf.py build flash monitor
 - **测试实测**：`python tests/run_all.py` → `Ran 4 tests ... OK`、`汇总: 4/4 通过`。覆盖：① 交付物完整性（Gerber 18 条目 / BOM 61 行 125 器件 / 位号三方一致）② 网表一致性（96 网络 / 421 引脚，三份网表 0 差异，VBAT_ADC 拓扑）③ U1/U3 3D 间隙（44.194 mil = 1.1225 mm，碰撞 0）④ 电池分压（R9/R10=100kΩ、C15=100nF，分压比 2.0，4.35V→2.175V，阈值递减）。
 - **Git 时间线**：按真实文件 mtime + 工作日志分日提交，2026-12-23 ~ 2026-12-28 共 6 次提交 / 5 个日期；`.gitignore` 排除 `node_modules/`、`promo-video/{work,out,public}`、`hardware/旧版归档/`，跟踪 132 文件约 11.7 MB。
 - **待办**：GitHub 创建 Public 仓库并推送 `main`；把 README 中 `<owner>` 替换为实际账号；运行 `verify_acceptance.py . --repo-url <仓库地址> --run-tests` 完成 1.1 项。
+
+---
+
+## 16. 2026-12-28 项目内工程级 Skill（仿照 lceda-layout-skill）
+
+- **位置**：`skills/biomimetic-butterfly-engineering/`（按用户选择“仅项目内”，未装入 `~/.workbuddy/skills/`；可运行 `scripts/install.ps1` 安装）。
+- **形态仿照 `lceda-layout-skill`**：精简 `SKILL.md`（§0 逐阶段暂停纪律与回执模板 + 路由表、Phase 0–4 门禁表、§2 八条红线、§3 五级实机验证 L1–L5、§4 只读审计、§6 反例）+ `references/` 7 篇按需模块（power_1s / pcb_4layer / firmware_arch / mechanical_3d / manufacture_ccl / bringup_5level / repo_release）+ `rules/`（`butterfly-rules.json` 机读 + `.md` 人工）+ `tools/` + `cases/case1_v7_board/expected/*.json` 黄金报告 + `tests/` + `ACCEPTANCE.md` + `CHANGELOG.md` + `.github/workflows/ci.yml` + `scripts/install.{ps1,sh}` + `docs/prompts.md`。
+- **闸门（stdlib，离线）**：`deliverable_gate.py`（BF-DLV-01..06：Gerber 18 条目 / BOM 61 行 125 件 / PnP 125 / 主表 125 / 丝印 `BFLY-FCS V7.0`+`REV7.0 4L1.6` / NC 38）；`netlist_gate.py`（BF-NET-01..04：96 网络 421 引脚、原理图/PCB 逐引脚 0 差异、`VBAT_ADC` 四引脚拓扑）；`clearance_gate.py`（BF-CLR-01..03：碰撞 0、净空 44.194 mil=1.1225 mm、U1/U3 坐标）；`battery_gate.py`（BF-PWR-01..04：R9/R10 100kΩ+C15 100nF、分压比 2.0、ADC 2.175 V、阈值 4.35/3.75/3.50/3.35 单调）；`audit_all.py` 汇总。
+- **实测**：`python tools/audit_all.py --root ../..` → `passed: true`、`summary {gates:4, gates_passed:4, checks:17, checks_passed:17}`、exit 0；`python -m unittest discover -s tests -v` → `Ran 9 tests ... OK`（黄金报告一致 + 汇总 CLI + 规则覆盖 + 6 个负向样本：Gerber 少条目 / BOM 数量 / 丝印回退 V1.0 / 网表删 C15-1 / U3 逼近 U1 / 满充阈值改 4.25 V）。Agent.md 与项目 README 已加 skills/ 索引。
+- **边界**：通用布线铁律仍归 `lceda-layout-skill`；本 Skill 只管仿生蝴蝶整机工程门禁、打样交付与验收证据。未执行实板焊接/飞行验证（`bringup_5level.md` 为方法规范）。
