@@ -21,6 +21,16 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">
+    <img src="https://raw.githubusercontent.com/zhangyuxiang01/BB_fly/media/demo_preview.webp" alt="宣发片动图预览：概念图 → 布局生长 → 严格 DRC 11→0（点击播放完整视频）" width="88%" />
+  </a>
+</p>
+
+<p align="center">
+  <sub>动图预览（约 16.7 秒）：概念图 → 125 器件布局生长 → 严格 DRC 11 → 0 · 点击观看完整 139.2 s 成片</sub>
+</p>
+
+<p align="center">
   <strong>▶ <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">GitHub 在线播放</a></strong>
   &nbsp;·&nbsp;
   <strong><a href="https://raw.githubusercontent.com/zhangyuxiang01/BB_fly/media/biomimetic-butterfly-cli-promo.mp4">直接下载 MP4</a></strong>
