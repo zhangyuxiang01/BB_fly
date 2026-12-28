@@ -1,6 +1,6 @@
 # 仿生机械扑翼蝴蝶（Biomimetic Butterfly）
 
-[![Unit Tests](https://github.com/<owner>/Biomimetic_Butterfly/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/Biomimetic_Butterfly/actions/workflows/ci.yml)
+[![Unit Tests](https://github.com/zhangyuxiang01/BB_fly/actions/workflows/ci.yml/badge.svg)](https://github.com/zhangyuxiang01/BB_fly/actions/workflows/ci.yml)
 
 > **最新版本 v7.0**（丝印 `BFLY-FCS V7.0` / `REV7.0 4L1.6`） · [技术记录](Agent.md) · [目标验收表](docs/ACCEPTANCE.md) · [工程级 Skill](skills/biomimetic-butterfly-engineering/SKILL.md)
 >
@@ -15,16 +15,26 @@
 ## 全流程演示视频
 
 <p align="center">
-  <img src="docs/images/demo_cover.jpg" alt="仿生机械扑翼蝴蝶 V7 全流程宣发片封面" width="88%" />
+  <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">
+    <img src="docs/images/demo_cover.jpg" alt="仿生机械扑翼蝴蝶 V7 全流程宣发片封面" width="88%" />
+  </a>
+</p>
+
+<p align="center">
+  <strong>▶ <a href="https://github.com/zhangyuxiang01/BB_fly/blob/media/biomimetic-butterfly-cli-promo.mp4">GitHub 在线播放</a></strong>
+  &nbsp;·&nbsp;
+  <strong><a href="https://raw.githubusercontent.com/zhangyuxiang01/BB_fly/media/biomimetic-butterfly-cli-promo.mp4">直接下载 MP4</a></strong>
+  &nbsp;·&nbsp;
+  <a href="promo-video/">宣发片源码</a>
 </p>
 
 <p align="center">
   <strong>嘉立创EDA CLI 能力宣发片（仿生蝴蝶 V7 为主角）</strong>
   &nbsp;·&nbsp; 1920×1080 / 30 fps / 139.2 s / 100 BPM
-  &nbsp;·&nbsp; 源码与渲染脚本见 <a href="promo-video/">promo-video/</a>
+  &nbsp;·&nbsp; 成片约 68 MB，托管于 <code>media</code> 分支（不占用 <code>main</code> 体积）
 </p>
 
-> 视频以 V7 工程副本在 `lceda-pro` 4.1.140 上真实运行：CLI 安装与会话 → 文档提示词交接 → 两部分原理图 → NGspice 真实分压仿真（`VBAT_ADC` 100k/100k，1534 点瞬态）→ 125 器件布局与 3700 段走线 → 叠层/规则核对 → 严格 DRC（V7 历史真实修复 11 → 0）→ Gerber/BOM/坐标/网表导出 → 3D 光追七色阻焊 → 复刻 Prompt → 公开未登录下单页参数预填。渲染产物（MP4、封面、素材）不纳入版本库，成片在 GitHub Releases 获取。
+> 视频以 V7 工程副本在 `lceda-pro` 4.1.140 上真实运行：CLI 安装与会话 → 文档提示词交接 → 两部分原理图 → NGspice 真实分压仿真（`VBAT_ADC` 100k/100k，1534 点瞬态）→ 125 器件布局与 3700 段走线 → 叠层/规则核对 → 严格 DRC（V7 历史真实修复 11 → 0）→ Gerber/BOM/坐标/网表导出 → 3D 光追七色阻焊 → 复刻 Prompt → 公开未登录下单页参数预填。渲染产物（MP4、素材）不纳入 `main` 分支；成片托管于 [`media` 分支](https://github.com/zhangyuxiang01/BB_fly/tree/media)（点击封面或上方链接即可播放/下载）。
 
 <details>
 <summary>展开完整视频章节时间轴（00:00 – 02:19）</summary>
@@ -127,7 +137,7 @@ bash skills/biomimetic-butterfly-engineering/scripts/install.sh
 
 ```bash
 # 克隆并确认仓库
-git clone https://github.com/<owner>/Biomimetic_Butterfly.git
+git clone https://github.com/zhangyuxiang01/BB_fly.git
 cd Biomimetic_Butterfly
 python --version   # 期望 Python 3.10 或更高
 ```
