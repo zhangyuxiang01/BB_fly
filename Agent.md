@@ -479,3 +479,13 @@ idf.py build flash monitor
 
 数据表与生成脚本：`final-check/component_master_utf8.csv` / `component_master.json`、`tools/build_master_table.py`、`tools/build_bom_html.py`；文档中间产物 `output/v7-bom-20261227/`。全片联系表 `promo-video/out/contact_sheet_full.png`。
 
+
+---
+
+## 15. 2026-12-28 开源交付（Skill + 仓库规范）
+
+- **封装 Skill**：`~/.workbuddy/skills/open-source-delivery/`（`SKILL.md` + `scripts/audit_repo.py`、`init_git_timeline.py`、`verify_acceptance.py` + `assets/` 模板 + `references/` 验收细则与 GitHub 发布指南），覆盖「01 · 开源交付」四组要求：审计 → 连续 Commit 时间线 → 中文 README/目标验收表 → ≥3 个可运行测试案例 → GitHub 公开性最终验收。
+- **仓库交付文件**：根目录新增 `README.md`（中文：项目简介、安装步骤、运行命令、测试案例与预期结果、硬件交付物、文档索引）、`docs/ACCEPTANCE.md`（目标验收表）、`LICENSE`（MIT，可替换）、`.gitignore`、`tests/`（4 个 unittest 案例 + `run_all.py` 统一入口）。
+- **测试实测**：`python tests/run_all.py` → `Ran 4 tests ... OK`、`汇总: 4/4 通过`。覆盖：① 交付物完整性（Gerber 18 条目 / BOM 61 行 125 器件 / 位号三方一致）② 网表一致性（96 网络 / 421 引脚，三份网表 0 差异，VBAT_ADC 拓扑）③ U1/U3 3D 间隙（44.194 mil = 1.1225 mm，碰撞 0）④ 电池分压（R9/R10=100kΩ、C15=100nF，分压比 2.0，4.35V→2.175V，阈值递减）。
+- **Git 时间线**：按真实文件 mtime + 工作日志分日提交，2026-12-23 ~ 2026-12-28 共 6 次提交 / 5 个日期；`.gitignore` 排除 `node_modules/`、`promo-video/{work,out,public}`、`hardware/旧版归档/`，跟踪 132 文件约 11.7 MB。
+- **待办**：GitHub 创建 Public 仓库并推送 `main`；把 README 中 `<owner>` 替换为实际账号；运行 `verify_acceptance.py . --repo-url <仓库地址> --run-tests` 完成 1.1 项。
