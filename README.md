@@ -7,6 +7,8 @@
 > **硬件闭环**：30 × 80 mm 四层板 · 125 器件 · 96 网络 · 421 引脚 · 严格 DRC 0 error / 0 warning · 飞线 0 · 3D 本体碰撞 0 · 18 条目 Gerber / BOM / Pick&Place / Netlist 已定版，可直接打样。
 >
 > **开源交付**：中文 README、目标验收表、按真实工作日期保留的连续 Commit、以及 4 个可离线运行的项目测试 + 9 个 Skill 闸门回归测试。
+>
+> **参赛话题**：#嘉立创EDA AI生态热身赛
 
 ## 一句话定位
 
@@ -32,6 +34,10 @@
   <strong>嘉立创EDA CLI 能力宣发片（仿生蝴蝶为主角）</strong>
   &nbsp;·&nbsp; 1920×1080 / 30 fps / 139.2 s / 100 BPM
   &nbsp;·&nbsp; 成片约 68 MB，托管于 <code>media</code> 分支（不占用 <code>main</code> 体积）
+</p>
+
+<p align="center">
+  参赛话题：#嘉立创EDA AI生态热身赛
 </p>
 
 > 视频以 V7 工程副本在 `lceda-pro` 4.1.140 上真实运行：CLI 安装与会话 → 文档提示词交接 → 两部分原理图 → NGspice 真实分压仿真（`VBAT_ADC` 100k/100k，1534 点瞬态）→ 125 器件布局与 3700 段走线 → 叠层/规则核对 → 严格 DRC（V7 历史真实修复 11 → 0）→ Gerber/BOM/坐标/网表导出 → 3D 光追七色阻焊 → 复刻 Prompt → 公开未登录下单页参数预填。渲染产物（MP4、素材）不纳入 `main` 分支；成片托管于 [`media` 分支](https://github.com/zhangyuxiang01/BB_fly/tree/media)（点击封面或上方链接即可播放/下载）。
